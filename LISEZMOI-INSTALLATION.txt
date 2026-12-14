@@ -1,0 +1,27 @@
+MAUCODE 3D : INSTALLATION
+=========================
+1. Fais une copie de sauvegarde de ton projet (ou un commit Git).
+2. Dézippe ce fichier, puis copie le CONTENU du dossier "maucode-3d" dans la racine
+   de ton projet (le dossier qui contient app, components, lib...).
+   Accepte de remplacer les fichiers existants.
+3. Dans le terminal du projet :
+      npm install
+      npm run dev
+4. Ouvre http://localhost:3000 et teste : accueil, /works, un cours, un module
+   (jusqu'au quiz et au bilan), /webPage, /login, /compte, /about.
+
+CE QUI CHANGE
+- components/World3D (nouveau) : le monde 3D derrière tout le site.
+  Ordinateur = WebGL (Three.js). Mobile / petit appareil = 3D CSS (Stage3D existant).
+- components/Tilt3D (nouveau) : cartes qui s'inclinent en 3D.
+- app/layout.js : ajout de <World3D />.
+- app/globals.css : classes .glass-3d, .btn-3d (ajout seulement).
+- package.json : ajout de la dépendance "three".
+- Peau 3D (CSS) ajoutée à la fin des fichiers .module.css : accueil, académie, cours,
+  niveaux, webPage, compte, about, login, navigation, footer, leçon.
+- Cours en mode jeu : Moduleflow.js / Moduleflow.module.css (barre d'XP, "LVL", boss au quiz,
+  écran de victoire) et ModuleCard.js / ModuleCard.module.css (niveaux sur une carte du monde).
+- app/works/page.js : retrait de l'ancien décor Stage3D (remplacé par le monde global).
+
+AUCUN fichier lib/, api/, firestore.rules, next.config.mjs n'est modifié :
+ta logique Firebase, paiements, quiz et la sécurité restent intactes.

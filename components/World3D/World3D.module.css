@@ -1,0 +1,50 @@
+/* La sculpture passe DEVANT le contenu (comme sur les sites éditoriaux),
+   mais elle ne capte jamais un clic. */
+.sculpture {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.sculpture canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Curseur orange : un point qui grossit sur les liens */
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cta);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    width 0.35s var(--ease),
+    height 0.35s var(--ease),
+    background 0.3s;
+  mix-blend-mode: normal;
+}
+
+.dot[data-on="1"] {
+  opacity: 1;
+}
+
+.dot[data-hot="1"] {
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 106, 19, 0.28);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .dot {
+    display: none;
+  }
+}

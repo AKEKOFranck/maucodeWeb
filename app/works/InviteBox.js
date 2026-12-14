@@ -9,9 +9,9 @@ import styles from "./page.module.css";
 
 export default function InviteBox() {
   return (
-    <section className={styles.invite}>
+    <section className={styles.invite} data-theme="paper" data-shape="4" data-side="1">
       <div className={styles.container}>
-        <div className={`glass ${styles.inviteBox}`}>
+        <div className={styles.inviteBox}>
           <h2>Envie d&apos;aller plus loin ?</h2>
           <p>
             Les parcours en ligne te donnent les bases. Pour une formation plus poussée,

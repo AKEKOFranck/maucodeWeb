@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { COURSES, getCourse, getModule } from "@/lib/data/modules";
 import { publicModule } from "@/lib/quizServer";
 import { isPaidModule } from "@/lib/paymentConfig";
-import { Icon } from "@/components/Lesson/icons";
 import ModuleGate from "./ModuleGate";
 import styles from "../page.module.css";
 
@@ -40,21 +39,13 @@ export default async function ModulePage({ params }) {
   const paid = isPaidModule(slug, idx);
 
   return (
-    <main className={styles.page} style={{ "--course": course.accent }}>
-      <section className={styles.hero}>
-        <div className={styles.container}>
-          <Link href={`/works/${slug}`} className={styles.back}>
-            ← {course.title}
-          </Link>
-          <div>
-            <span className={styles.badge}>
-              <Icon name={course.icon} /> {course.software}, module {idx + 1}
-            </span>
-          </div>
-          <h1 className={styles.heroTitle}>{mod.title}</h1>
-          <p className={styles.heroLead}>{mod.intro}</p>
-        </div>
-      </section>
+    <main className={styles.page} data-theme="ink" style={{ "--course": course.accent }}>
+      <Link href={`/works/${slug}`} className={styles.leave}>
+        ← Quitter le niveau · {course.software}
+      </Link>
+      <h1 className="sr-only">
+        {course.software}, niveau {idx + 1} : {mod.title}
+      </h1>
 
       <ModuleGate
         paid={paid}

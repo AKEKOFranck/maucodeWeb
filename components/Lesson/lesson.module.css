@@ -9,7 +9,7 @@
   padding: 1.6rem 1.3rem 1.2rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: #fff;
+  background: var(--surface-solid);
   box-shadow: var(--shadow-sm);
 }
 
@@ -88,7 +88,7 @@
 }
 
 .grid td {
-  background: #fff;
+  background: var(--surface-solid);
 }
 
 .grid td.hl {
@@ -107,7 +107,7 @@
   padding: 20px 28px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface-solid);
   color: #0b0f2a;
   box-shadow: var(--shadow-md);
 }
@@ -147,7 +147,7 @@
   padding: 1.4rem;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: #fff;
+  background: var(--surface-solid);
   box-shadow: var(--shadow-sm);
 }
 
@@ -172,7 +172,7 @@
   padding: 0.85rem 1.1rem;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface-solid);
   color: var(--text);
   font-weight: 500;
   text-align: left;
@@ -323,7 +323,7 @@
 }
 
 .ghost {
-  background: #fff;
+  background: var(--surface-solid);
   color: var(--text);
   border: 1px solid var(--line);
 }
@@ -366,7 +366,7 @@
 .form textarea:focus {
   outline: none;
   border-color: var(--accent);
-  background: #fff;
+  background: var(--surface-solid);
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
@@ -451,7 +451,7 @@
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface-solid);
 }
 
 @media (max-width: 640px) {
@@ -469,3 +469,9 @@
     transform: none;
   }
 }
+
+/* =====================================================
+   ATELIER : illustrations à plat, coins nets
+===================================================== */
+.visual { border: 1px solid var(--line); }
+.primary { border-radius: 999px; }

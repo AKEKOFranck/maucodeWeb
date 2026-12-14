@@ -1,167 +1,169 @@
 /* =====================================================
-   CONNEXION : écran de sélection de profil (blanc & tech)
+   CONNEXION : fond encre, deux grandes options, sculpture 3D à droite
 ===================================================== */
 .page {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 7.5rem 1.5rem 4rem;
+  color: var(--text);
+  overflow-x: clip;
 }
 
-.card {
+.wrap {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 110px clamp(18px, 4vw, 56px) 4rem;
+}
+
+.inner {
   width: 100%;
-  max-width: 580px;
-  padding: 2.4rem 1.8rem 2rem;
-  text-align: center;
-  background: var(--ticks-bg), var(--surface);
-  box-shadow: var(--shadow-md);
+  max-width: 52%;
 }
 
 .logo {
-  height: auto;
-  margin: 0 auto 1.2rem;
-  border-radius: 16px;
-  box-shadow: 0 10px 28px var(--accent-glow);
+  margin-bottom: 1.6rem;
+  border-radius: 14px;
 }
 
 .title {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.7rem, 4vw, 2.2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--text);
+  margin: 1rem 0 1.2rem;
+  font-size: clamp(2rem, 4.8vw, 4rem);
+}
+
+.title em {
+  font-style: normal;
+  color: var(--accent);
 }
 
 .lead {
-  max-width: 40ch;
-  margin: 0 auto;
+  max-width: 32rem;
+  margin-bottom: 2rem;
   line-height: 1.6;
   color: var(--text-muted);
 }
 
-/* ---------- Profils ---------- */
-.tiles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.1rem;
-  /* Marge : la tuile active grossit et son halo ne doit pas être coupé */
-  padding: 2rem 0.5rem 1.6rem;
+.options {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 34rem;
 }
 
-.tile {
-  position: relative;
-  flex: 0 0 clamp(150px, 38vw, 206px);
-  aspect-ratio: 4 / 5;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: 1rem;
+.opt {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.2rem 1rem 1rem;
+  border: 1.5px solid var(--line);
   border-radius: 20px;
-  overflow: hidden;
-  color: #fff;
   text-align: left;
-  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease);
 }
 
-.tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.26), transparent 55%),
-    linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+.opt:hover,
+.opt:focus-visible {
+  transform: translateX(8px);
+  border-color: var(--orange);
+  background: rgba(255, 106, 19, 0.08);
+  outline: none;
+}
+
+.optPrimary {
+  border-color: var(--orange);
+  background: rgba(255, 106, 19, 0.12);
+}
+
+.opt:disabled {
+  opacity: 0.6;
   pointer-events: none;
 }
 
-.tile > * {
-  position: relative;
-}
-
-.tile:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-.tilePrimary {
-  background: linear-gradient(155deg, #4a4cd6, #3839af);
-}
-
-.tileAlt {
-  background: linear-gradient(155deg, #3a4266, #151a3d);
-}
-
-.tileIcon {
+.optIcon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: auto;
-  overflow: hidden;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  font-size: 24px;
-}
-
-.tileIconWhite {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 16px;
   background: #fff;
-  border-color: #fff;
+  color: var(--ink);
+  font-size: 1.4rem;
 }
 
-.avatar {
+.optText {
   display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #fff;
+  gap: 0.15rem;
 }
 
-.tileName {
-  font-size: 1.1rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+.optName {
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
-.tileMeta {
-  margin-top: 0.25rem;
+.optMeta {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.optArrow {
+  font-size: 1.4rem;
+  color: var(--orange);
 }
 
 .alt {
-  max-width: 44ch;
-  margin: 0 auto;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  max-width: 34rem;
+  margin-top: 1.6rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
   color: var(--text-faint);
 }
 
 .error {
-  max-width: 44ch;
-  margin: 1rem auto 0;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--danger);
-  border-radius: 14px;
-  background: rgba(217, 45, 32, 0.08);
-  color: #8f1d14;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  margin-top: 1rem;
+  color: #ff6e8f;
+  font-weight: 700;
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .inner {
+    max-width: 68%;
+  }
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    align-items: flex-start;
+    padding-top: 38svh;
+  }
+
+  .inner {
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    padding-inline: 16px;
+  }
+
+  .opt {
+    grid-template-columns: 3rem 1fr auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile:hover,
-  .tile:focus-visible {
+  .opt:hover,
+  .opt:focus-visible {
     transform: none;
   }
 }

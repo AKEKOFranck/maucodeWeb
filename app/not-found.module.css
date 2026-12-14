@@ -1,139 +1,106 @@
-/* Pages 404 et erreur : blanc & tech. Aucune image externe. */
-
+/* 404 et page d'erreur : fond encre, sculpture 3D à droite */
 .main {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 7.5rem 1.25rem 4rem;
   color: var(--text);
+  overflow-x: clip;
 }
 
-/* Fond d'ambiance : lueur rouge très discrète au centre, indigo en contrepoint */
-.ambient {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(50% 55% at 50% 38%, rgba(217, 45, 32, 0.1), transparent 70%),
-    radial-gradient(45% 50% at 85% 95%, rgba(56, 57, 175, 0.12), transparent 70%),
-    radial-gradient(40% 45% at 8% 100%, rgba(74, 76, 214, 0.1), transparent 70%);
-}
-
-.panel {
-  width: min(100%, 560px);
-  padding: clamp(32px, 6vw, 56px);
-  border-radius: 24px;
-  text-align: center;
+.hero {
+  min-height: 100svh;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  background: var(--ticks-bg), var(--surface);
-  box-shadow: var(--shadow-md);
-  animation: rise 0.8s var(--ease) both;
+  padding: 110px clamp(18px, 4vw, 56px) 4rem;
 }
 
-.icon {
-  width: 64px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  font-size: 30px;
-  background: rgba(217, 45, 32, 0.1);
-  border: 1px solid rgba(217, 45, 32, 0.4);
-  color: var(--danger);
+.inner {
+  max-width: 54%;
 }
 
 .title {
-  margin-top: 24px;
-  font-size: clamp(2.6rem, 9vw, 4.5rem);
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--text);
+  margin: 1.1rem 0 1.2rem;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+}
+
+.title em {
+  font-style: normal;
+  color: var(--orange);
 }
 
 .text {
-  margin-top: 18px;
-  max-width: 38ch;
-  font-size: 1.1rem;
-  line-height: 1.65;
+  max-width: 32rem;
+  margin-bottom: 1.8rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
   color: var(--text-muted);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.8rem;
-  margin-top: 32px;
-  width: 100%;
 }
 
 .btnPrimary,
 .btnGlass {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 14px 28px;
+  gap: 10px;
+  padding: 17px 28px;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 1rem;
   transition:
-    background 0.3s var(--ease),
-    border-color 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
+    background 0.35s var(--ease),
+    color 0.35s var(--ease),
+    transform 0.35s var(--ease);
 }
 
 .btnPrimary {
-  background: var(--accent);
+  background: var(--orange);
   color: #fff;
 }
 
 .btnPrimary:hover {
-  background: var(--accent-strong);
-  box-shadow: 0 12px 28px var(--accent-glow);
+  background: #fff;
+  color: var(--ink);
+  transform: translateY(-2px);
 }
 
 .btnGlass {
-  background: #fff;
+  border: 1.5px solid var(--line);
   color: var(--text);
-  border: 1px solid var(--line);
 }
 
 .btnGlass:hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--text);
 }
 
-.code {
-  margin-top: 28px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--text-faint);
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .panel {
-    animation: none;
+@media (min-width: 901px) and (max-width: 1180px) {
+  .inner {
+    max-width: 70%;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding-top: 6.5rem;
+@media (max-width: 900px) {
+  .hero {
+    align-items: flex-start;
+    padding-top: 40svh;
   }
+
+  .inner {
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: clamp(2.6rem, 14vw, 4.2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-inline: 16px;
+  }
+
   .actions > * {
     flex: 1 1 100%;
+    justify-content: center;
   }
 }

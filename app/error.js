@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { FiAlertTriangle } from "react-icons/fi";
 import styles from "./not-found.module.css";
 
 /* Page affichée si une page plante pendant l'utilisation.
@@ -14,34 +13,26 @@ export default function ErrorPage({ error, reset }) {
   }, [error]);
 
   return (
-    <main className={styles.main}>
-      <div className={styles.ambient} aria-hidden="true" />
+    <main className={styles.main} data-theme="ink">
+      <section className={styles.hero} data-shape="3" data-side="1" aria-labelledby="err-title">
+        <div className={styles.inner}>
+          <p className="eyebrow">Erreur inattendue{error?.digest ? ` · référence ${error.digest}` : ""}</p>
+          <h1 id="err-title" className={`display ${styles.title}`}>
+            Pause <em>technique.</em>
+          </h1>
+          <p className={styles.text}>
+            Un problème est survenu de notre côté. Réessaie dans un instant, ou retourne à l&apos;accueil.
+          </p>
 
-      <section className={`glass ${styles.panel}`} aria-labelledby="err-title">
-        <span className={styles.icon} aria-hidden="true">
-          <FiAlertTriangle />
-        </span>
-
-        <h1 id="err-title" className={styles.title}>
-          Pause technique
-        </h1>
-        <p className={styles.text}>
-          Un problème est survenu de notre côté. Réessaie dans un instant, ou
-          retourne au Hub.
-        </p>
-
-        <div className={styles.actions}>
-          <button type="button" className={styles.btnPrimary} onClick={() => reset()}>
-            Réessayer
-          </button>
-          <Link href="/" className={styles.btnGlass}>
-            Retour au Hub
-          </Link>
+          <div className={styles.actions}>
+            <button type="button" className={styles.btnPrimary} onClick={() => reset()}>
+              Réessayer
+            </button>
+            <Link href="/" className={styles.btnGlass}>
+              Retour à l&apos;accueil
+            </Link>
+          </div>
         </div>
-
-        <p className={styles.code}>
-          Erreur inattendue{error?.digest ? ` · référence ${error.digest}` : ""}
-        </p>
       </section>
     </main>
   );

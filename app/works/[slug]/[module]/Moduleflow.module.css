@@ -1,376 +1,673 @@
 /* =====================================================
-   MODULE JOUÉ ÉTAPE PAR ÉTAPE (ambiance console)
-   Couleurs : --course / --course-soft (définies dans ../page.module.css)
-   Le thème sombre est porté par .player : les variables y sont redéfinies.
+   MODE COMBAT : arène sombre, ennemi = sculpture 3D à droite
 ===================================================== */
-.loading {
-  padding: 2rem 0;
-  color: var(--text-muted);
+.arena {
+  min-height: 100svh;
+  padding: 1.2rem clamp(18px, 4vw, 56px) 4rem;
 }
 
 .player {
-  /* Palette console, valable seulement dans .player */
-  --con-bg: #0a1210;
-  --con-panel: #101c18;
-  --con-neon: #39ff88;
-  --con-neon-dim: #1f9d57;
-  --con-ink: #04130c;
-
-  --text: #d7f5e3;
-  --text-muted: #7fb094;
-  --line: #1e3a2d;
-  --surface-strong: #14261f;
-  --accent: var(--con-neon);
-  --accent-strong: #7dffb0;
-  --accent-glow: rgba(57, 255, 136, 0.35);
-  --course-soft: var(--con-neon);
-  --success: var(--con-neon);
-  --shadow-sm: 0 0 0 1px rgba(57, 255, 136, 0.12);
-
-  max-width: 52rem;
-  margin-bottom: 3rem;
-  padding: 1.4rem 1.4rem 2.4rem;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  color: var(--text);
-  background-color: var(--con-bg);
-  background-image:
-    linear-gradient(rgba(57, 255, 136, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(57, 255, 136, 0.05) 1px, transparent 1px);
-  background-size: 28px 28px;
-  box-shadow: 0 18px 50px rgba(4, 19, 12, 0.35);
-  scroll-margin-top: 5.5rem;
+  max-width: 54%;
 }
 
-/* ---------- Barre de progression ---------- */
-.topbar {
-  margin: 0.4rem 0 1.6rem;
+.guest {
+  max-width: 54%;
+  margin-bottom: 1.2rem;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.loading {
+  padding: 8rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  margin-bottom: 1.8rem;
+}
+
+.hudRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.lvl {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lvl span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
 }
 
 .counter {
-  margin-bottom: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  flex: 1;
+  min-width: 0;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--con-neon);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.counter::before {
-  content: "> ";
-  opacity: 0.7;
+.xp {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
 }
 
 .bar {
   height: 10px;
   border-radius: 999px;
-  background: var(--surface-strong);
-  border: 1px solid var(--line);
+  background: var(--line);
   overflow: hidden;
 }
 
 .bar span {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: var(--con-neon);
-  box-shadow: 0 0 12px var(--accent-glow);
-  transition: width 0.4s var(--ease);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--orange));
+  transition: width 0.7s var(--ease);
 }
 
-/* Points de progression : liste sans numéros ni retrait */
 .dots {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
-  margin: 0.7rem 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 8px;
+  margin-top: 0.8rem;
 }
 
 .dot {
-  position: relative;
-  width: 28px;
-  height: 28px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: transparent;
-  list-style: none;
+  background: var(--line);
+  transition:
+    background 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 
-.dot::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border-radius: 50%;
-  background: #24443a;
-  transition: all 0.2s var(--ease);
+.dot:hover {
+  transform: scale(1.3);
 }
 
-.dotPast::before {
-  background: var(--con-neon-dim);
+.dotPast {
+  background: var(--accent);
 }
 
-.dotOn::before {
-  inset: 6px;
-  background: var(--con-neon);
-  box-shadow: 0 0 10px var(--accent-glow);
+.dotOn {
+  background: var(--orange);
+  transform: scale(1.35);
 }
 
-/* ---------- Une étape ---------- */
-.step {
+.dotBoss {
+  border-radius: 4px;
+  transform: rotate(45deg);
+}
+
+/* ---------- Ennemi du chapitre ---------- */
+.enemy {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.enemyName {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.enemyHp {
+  flex: 1;
+  max-width: 14rem;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.enemyHp span {
   display: block;
-  min-height: 40vh;
+  height: 100%;
+  background: linear-gradient(90deg, #ff3d6e, var(--orange));
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
 }
 
-.step[hidden] {
-  display: none;
+/* ---------- Contenu d'un écran ---------- */
+.step {
+  animation: stepIn 0.7s var(--ease) both;
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
 }
 
 .stepTitle {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  line-height: 1.2;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-/* Curseur qui clignote après le titre */
-.stepTitle::after {
-  content: "";
-  flex-shrink: 0;
-  width: 0.55em;
-  height: 1.1em;
-  background: var(--con-neon);
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.stepTitle:focus {
+  margin: 0.5rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   outline: none;
 }
 
-.stepTitle:focus-visible {
-  outline: 3px solid var(--con-neon);
-  outline-offset: 4px;
-  border-radius: 8px;
-}
-
-.chapterNum {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 8px;
-  background: var(--con-neon);
-  color: var(--con-ink);
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  box-shadow: 0 0 14px var(--accent-glow);
-}
-
 .explain {
-  max-width: 62ch;
-  margin-top: 1rem;
-  font-size: 1.08rem;
-  line-height: 1.75;
-  color: var(--text);
+  max-width: 38rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-muted);
 }
 
-.hint {
-  margin: 0.8rem 0 1.2rem;
-  line-height: 1.6;
-  color: var(--text-muted);
+/* Les illustrations d origine sont faites pour un fond clair : on les pose sur du « papier » */
+.paper {
+  --bg: #f5f5fa;
+  --surface: #ffffff;
+  --surface-strong: #ececf6;
+  --line: rgba(10, 11, 46, 0.14);
+  --text: #0a0b2e;
+  --text-muted: #51558a;
+  --accent: #3839af;
+  margin: 1.2rem 0;
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+  border-radius: 20px;
+  background: #f5f5fa;
+  color: #0a0b2e;
+  overflow-x: auto;
 }
 
 .tip {
-  max-width: 62ch;
-  margin: 1.2rem 0 0;
-  padding: 0.9rem 1.1rem;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--con-neon);
-  border-radius: 0 14px 14px 0;
-  background: var(--con-panel);
-  box-shadow: var(--shadow-sm);
-  line-height: 1.6;
-  color: var(--text);
+  max-width: 38rem;
+  margin-top: 1rem;
+  padding: 12px 16px;
+  border-left: 3px solid var(--orange);
+  background: rgba(255, 106, 19, 0.1);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
-/* ---------- Quiz et exercice : cartes sombres, texte lisible ----------
-   Les cartes du quiz ont un fond blanc défini dans un autre fichier CSS :
-   on les force ici à suivre le thème console. */
-.player [class*="card"],
-.player [class*="Card"],
-.player [class*="quiz"],
-.player [class*="Quiz"],
-.player [class*="question"],
-.player [class*="Question"],
-.player [class*="option"],
-.player [class*="Option"],
-.player [class*="choice"],
-.player [class*="Choice"],
-.player [class*="exercise"],
-.player [class*="Exercise"],
-.player [class*="correction"],
-.player [class*="Correction"] {
-  background: var(--con-panel) !important;
-  color: var(--text) !important;
-  border-color: var(--line) !important;
-}
-
-.player [class*="option"]:hover,
-.player [class*="Option"]:hover,
-.player [class*="choice"]:hover,
-.player [class*="Choice"]:hover {
-  border-color: var(--con-neon) !important;
-  box-shadow: 0 0 14px var(--accent-glow);
-}
-
-/* ---------- Navigation entre étapes ---------- */
-.stepNav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.8rem;
-  margin-top: 2rem;
-  padding-top: 1.4rem;
-  border-top: 1px dashed var(--line);
-}
-
-.btn,
-.btnGhost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 12px 26px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 1rem;
-  transition:
-    transform 0.25s var(--ease),
-    background 0.25s var(--ease),
-    border-color 0.25s var(--ease),
-    box-shadow 0.25s var(--ease);
-}
-
-.btn {
-  background: var(--con-neon);
-  color: var(--con-ink);
-}
-
-.btn:hover {
-  background: var(--accent-strong);
-  transform: translateY(-2px);
-  box-shadow: 0 0 26px var(--accent-glow);
-}
-
-.btnGhost {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--line);
-}
-
-.btnGhost:hover:not(:disabled) {
-  border-color: var(--con-neon);
-  box-shadow: 0 0 14px var(--accent-glow);
-}
-
-.btnGhost:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1.2rem;
-}
-
-/* ---------- Bilan : trophée ---------- */
-.trophy {
-  display: grid;
-  justify-items: start;
-  gap: 0.4rem;
-}
-
-.trophyIcon {
-  font-size: 3rem;
-  color: var(--con-neon);
-  filter: drop-shadow(0 0 10px var(--accent-glow));
-}
-
-.trophyScore {
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--con-neon);
-}
-
-/* ---------- Écrans « compte requis » et « verrouillé » ---------- */
-/* Hors de .player : on garde le style clair d'origine. */
-.lockedBox {
-  display: grid;
-  justify-items: center;
-  max-width: 36rem;
-  margin: 2.5rem auto 4rem;
-  padding: 2rem 1.6rem;
-  text-align: center;
-  box-shadow: var(--shadow-md);
-}
-
-.lockIcon {
-  font-size: 2rem;
-  color: var(--accent);
-}
-
-.lockedBox h2 {
-  margin: 0.8rem 0 0.6rem;
-  font-size: 1.5rem;
-  color: var(--text);
-}
-
-.lockedBox p {
-  line-height: 1.65;
+.hint {
+  max-width: 38rem;
+  margin-bottom: 1rem;
+  line-height: 1.55;
   color: var(--text-muted);
 }
 
-.lockedBox strong {
+/* ---------- Boutons ---------- */
+.stepNav,
+.actions,
+.bossNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.stepNav {
+  margin-top: 1.8rem;
+}
+
+.actions {
+  margin-top: 1rem;
+}
+
+.btn,
+.btnGhost,
+.btnStrike,
+.btnFinal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  transition:
+    transform 0.12s var(--ease),
+    box-shadow 0.12s var(--ease),
+    background 0.25s var(--ease);
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--accent-strong);
+}
+
+.btnStrike,
+.btnFinal {
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--cta-strong);
+}
+
+.btnFinal {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: translateY(-3px) scale(1.03);
+  }
+}
+
+.btnGhost {
+  border: 1.5px solid var(--line);
   color: var(--text);
 }
 
-.lockedBox .actions {
-  justify-content: center;
+.btn:hover,
+.btnStrike:hover,
+.btnFinal:hover {
+  transform: translateY(-2px);
 }
 
-@media (max-width: 560px) {
-  .player {
-    padding: 1rem 0.9rem 1.6rem;
-    border-radius: 14px;
+.btn:active,
+.btnStrike:active,
+.btnFinal:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.btnGhost:hover {
+  border-color: var(--text);
+}
+
+.btn:disabled,
+.btnGhost:disabled,
+.btnStrike:disabled,
+.btnFinal:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---------- Le boss ---------- */
+.boss {
+  margin-top: 1.4rem;
+}
+
+.bossHud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.bossName {
+  font-weight: 800;
+}
+
+.bossTag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #ff3d6e;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hpBar {
+  display: flex;
+  flex: 1;
+  min-width: 8rem;
+  gap: 4px;
+}
+
+.hpBar span {
+  flex: 1;
+  height: 14px;
+  border-radius: 4px;
+  transition:
+    background 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.hpOn {
+  background: linear-gradient(180deg, #ff6e8f, #ff3d6e);
+}
+
+.hpOff {
+  background: var(--line);
+  transform: scaleY(0.6);
+}
+
+.hearts {
+  display: flex;
+  gap: 4px;
+  font-size: 1.3rem;
+}
+
+.heartOn {
+  color: #ff3d6e;
+  fill: currentColor;
+}
+
+.heartOff {
+  color: var(--text-faint);
+  opacity: 0.5;
+}
+
+.qCount {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.qText {
+  margin: 0.4rem 0 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.moves {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 38rem;
+}
+
+.move {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: rgba(131, 134, 255, 0.08);
+  color: var(--text);
+  text-align: left;
+  font-weight: 600;
+  box-shadow: 0 4px 0 var(--line);
+  transition:
+    transform 0.12s var(--ease),
+    box-shadow 0.12s var(--ease),
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+
+.move:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.moveOn,
+.moveOn:hover {
+  border-color: var(--orange);
+  background: rgba(255, 106, 19, 0.14);
+  box-shadow: 0 4px 0 var(--cta-strong);
+}
+
+.move:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.moveKey {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.moveOn .moveKey {
+  background: var(--orange);
+}
+
+.bossNav {
+  margin-top: 1.2rem;
+}
+
+.error {
+  margin-top: 1rem;
+  color: #ff6e8f;
+  font-weight: 700;
+}
+
+.reveal {
+  margin: 2rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  letter-spacing: -0.03em;
+  animation: stepIn 0.4s var(--ease) both;
+}
+
+/* ---------- Verdict ---------- */
+.verdict {
+  animation: stepIn 0.7s var(--ease) both;
+}
+
+.win,
+.lose {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.win {
+  color: var(--orange);
+}
+
+.lose {
+  color: #ff6e8f;
+}
+
+.score {
+  margin: 0.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stars {
+  display: flex;
+  gap: 6px;
+  margin: 0.6rem 0 1rem;
+  font-size: 2rem;
+}
+
+.starOn {
+  color: #ffc21a;
+  fill: currentColor;
+  animation: starPop 0.6s var(--ease) backwards;
+}
+
+.starOn:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.starOn:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes starPop {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+}
+
+.starOff {
+  color: var(--text-faint);
+  opacity: 0.4;
+}
+
+.review {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 38rem;
+  margin: 1rem 0;
+}
+
+.review li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border-left: 4px solid;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.review li span {
+  color: var(--text-muted);
+}
+
+.revOk {
+  border-color: var(--success);
+  background: rgba(46, 212, 122, 0.08);
+}
+
+.revKo {
+  border-color: #ff3d6e;
+  background: rgba(255, 61, 110, 0.08);
+}
+
+.victory {
+  animation: stepIn 0.7s var(--ease) both;
+}
+
+/* ---------- Écrans verrouillés / chargement ---------- */
+.lockedBox {
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+  max-width: 34rem;
+  margin: 8rem 0 4rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.lockedBox h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.lockedBox p {
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.lockIcon {
+  font-size: 1.8rem;
+  color: var(--orange);
+}
+
+/* =====================================================
+   MEDIA QUERIES
+===================================================== */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .player,
+  .guest {
+    max-width: 66%;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .arena {
+    padding-top: 0.6rem;
   }
 
-  .stepNav > * {
+  .hud {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .arena {
+    padding-top: 34svh;
+  }
+
+  .player,
+  .guest {
+    max-width: 100%;
+  }
+
+  .lockedBox {
+    margin-top: 5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .arena {
+    padding-inline: 16px;
+  }
+
+  .stepNav > *,
+  .actions > *,
+  .bossNav > * {
     flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .xp {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn:hover {
-    transform: none;
-  }
-
-  .stepTitle::after {
+  .btnFinal,
+  .starOn {
     animation: none;
   }
 }

@@ -1,243 +1,197 @@
 /* =====================================================
-   FORMULAIRE DE CONTACT : blanc & tech
-   Boutons + fenêtre (dialog) blanche, champs à anneau indigo
+   FORMULAIRE DE CONTACT : boutons pilule + fenêtre « papier »
+   La fenêtre redéfinit ses propres couleurs : elle est identique
+   que le bouton soit sur une section claire ou sombre.
 ===================================================== */
-
-/* ---------- Boutons ---------- */
-.btnPrimary,
-.btnDark {
+.btnDark,
+.btnPrimary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 30px;
+  gap: 10px;
+  padding: 17px 28px;
   border-radius: 999px;
   font-weight: 700;
   font-size: 1rem;
   transition:
-    transform 0.3s var(--ease),
-    box-shadow 0.3s var(--ease),
-    background 0.3s var(--ease),
-    border-color 0.3s var(--ease);
+    background 0.35s var(--ease),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    transform 0.35s var(--ease);
 }
 
+/* Principal : orange, se remplit de la couleur du texte au survol */
 .btnPrimary {
-  background: var(--accent);
+  background: var(--orange);
   color: #fff;
 }
+
 .btnPrimary:hover {
-  background: var(--accent-strong);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px var(--accent-glow);
+  background: var(--text);
+  color: var(--bg);
+  transform: translateY(-2px);
 }
 
-/* "dark" = bouton secondaire : blanc, fine bordure (le nom est gardé
-   pour ne pas toucher aux pages qui utilisent variant="dark") */
+/* Secondaire : contour de la couleur du texte */
 .btnDark {
-  position: relative;
-  z-index: 1;
-  background: #fff;
+  border: 1.5px solid var(--line);
+  background: transparent;
   color: var(--text);
-  border: 1px solid var(--line);
 }
+
 .btnDark:hover {
-  border-color: var(--accent);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--text);
 }
 
-.btnPrimary:focus-visible,
-.btnDark:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* WhatsApp garde son vert reconnaissable */
-.btnWhatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 30px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 1rem;
-  background: #25d366;
-  color: #05140b;
-  transition:
-    transform 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
-}
-.btnWhatsapp:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.4);
-}
-
-.btnWhatsapp:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* ---------- Formulaire (dialog) ---------- */
+/* ---------- Fenêtre ---------- */
 .dialog {
+  --bg: #f5f5fa;
+  --surface: #ffffff;
+  --surface-strong: #ececf6;
+  --line: rgba(10, 11, 46, 0.16);
+  --text: #0a0b2e;
+  --text-muted: #51558a;
+  --accent: #3839af;
+  width: min(92vw, 480px);
+  max-height: 92svh;
   margin: auto;
-  width: min(520px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  border: 1px solid var(--line);
-  border-radius: 24px;
   padding: 0;
-  background: #fff;
-  color: var(--text);
-  box-shadow: 0 30px 80px rgba(17, 24, 70, 0.3);
+  border: 0;
+  border-radius: 24px;
+  background: #f5f5fa;
+  color: #0a0b2e;
+  box-shadow: 0 40px 100px rgba(10, 11, 46, 0.45);
+  overflow: auto;
 }
 
 .dialog[open] {
-  animation: dialogIn 0.4s var(--ease) both;
+  animation: dialogIn 0.5s var(--ease) both;
 }
 
 .dialog::backdrop {
-  background: rgba(11, 15, 42, 0.45);
+  background: rgba(7, 8, 32, 0.6);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 
-.dialog[open]::backdrop {
-  animation: fade 0.4s ease both;
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
 }
 
 .form {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 32px;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.2rem, 4vw, 1.8rem);
 }
 
 .formHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 }
 
 .formHead h3 {
-  font-size: 1.6rem;
-  letter-spacing: -0.02em;
-  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
 }
 
 .close {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--surface-strong);
-  color: var(--text);
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: #0a0b2e;
+  font-size: 1rem;
   transition:
     background 0.25s var(--ease),
-    color 0.25s var(--ease),
-    transform 0.25s var(--ease);
+    color 0.25s var(--ease);
 }
+
 .close:hover {
-  background: var(--accent);
+  background: #0a0b2e;
   color: #fff;
-  transform: rotate(90deg);
 }
 
 .form label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #51558a;
 }
 
 .form input,
 .form select,
 .form textarea {
   width: 100%;
-  padding: 14px 16px;
+  padding: 13px 15px;
+  border: 1.5px solid rgba(10, 11, 46, 0.16);
   border-radius: 14px;
-  border: 1.5px solid var(--line);
-  background: var(--bg);
-  color: var(--text);
-  font-weight: 500;
-  transition:
-    border-color 0.25s var(--ease),
-    background 0.25s var(--ease),
-    box-shadow 0.25s var(--ease);
-}
-
-.form input::placeholder,
-.form textarea::placeholder {
-  color: var(--text-faint);
-}
-
-.form select option {
   background: #fff;
-  color: var(--text);
+  color: #0a0b2e;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color 0.25s var(--ease);
 }
 
 .form textarea {
   resize: vertical;
 }
 
-.form input:focus,
-.form select:focus,
-.form textarea:focus {
+.form input:focus-visible,
+.form select:focus-visible,
+.form textarea:focus-visible {
   outline: none;
-  border-color: var(--accent);
-  background: #fff;
-  box-shadow: 0 0 0 3px var(--accent-glow);
+  border-color: #3839af;
+  box-shadow: 0 0 0 3px rgba(56, 57, 175, 0.2);
 }
 
-/* ---------- Encadré tarifs (formations plus poussées) ---------- */
 .notice {
-  margin: 0;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border-left: 4px solid var(--accent);
-  background: var(--surface-strong);
-  color: var(--text-muted);
+  padding: 12px 14px;
+  border-left: 3px solid #ff6a13;
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 106, 19, 0.1);
   font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
-.notice strong {
-  color: var(--text);
+.btnWhatsapp {
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: #128c4a;
+  color: #fff;
   font-weight: 700;
+  font-size: 1rem;
+  transition:
+    background 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 
-@keyframes dialogIn {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.btnWhatsapp:hover {
+  background: #0a6b38;
+  transform: translateY(-2px);
 }
 
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .form {
-    padding: 24px;
+@media (max-width: 480px) {
+  .btnDark,
+  .btnPrimary {
+    width: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btnPrimary:hover,
-  .btnDark:hover,
-  .btnWhatsapp:hover,
-  .close:hover {
-    transform: none;
+  .dialog[open] {
+    animation: none;
   }
 }

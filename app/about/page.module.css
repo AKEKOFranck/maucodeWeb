@@ -1,275 +1,217 @@
-/* =====================================================
-   À PROPOS : blanc & tech, calme (l'audace est dans le Hub)
-===================================================== */
-
 .main {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
   color: var(--text);
+  overflow-x: clip;
 }
 
-.container {
-  width: 100%;
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* ---------- 1. Présentation ---------- */
-.presentation {
-  /* ↓ Visibilité de l'image de fond : 0.15 (très pâle) à 0.9 (très marquée) ↓ */
-  --about-image-opacity: 0.85; /* MODIF (avant : 0.4) */
-
+.hero,
+.how,
+.invite {
   position: relative;
-  min-height: 70vh;
-  min-height: 70svh;
+  padding-inline: clamp(18px, 4vw, 56px);
+}
+
+.h2 {
+  max-width: 16ch;
+  margin: 1.1rem 0 2rem;
+  font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+}
+
+.h2 em,
+.mega em,
+.heroTitle em {
+  font-style: normal;
+  color: var(--accent-bright);
+}
+
+.heroTitle em {
+  color: var(--indigo);
+}
+
+.hero {
+  min-height: 92svh;
   display: flex;
   align-items: flex-end;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--bg);
+  padding-top: 130px;
+  padding-bottom: clamp(2.5rem, 7vh, 5rem);
 }
 
-.heroImage {
-  object-fit: cover;
-  z-index: -2;
-  opacity: var(--about-image-opacity);
-  animation: heroZoom 14s var(--ease) both;
-}
-
-/* Voile blanc : léger en haut, plus dense seulement en bas, là où se trouve le texte */
-.heroShade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  /* MODIF : voile beaucoup plus léger */
-  background:
-    linear-gradient(
-      to top,
-      rgba(246, 247, 251, 0.92) 0%,
-      rgba(246, 247, 251, 0.55) 35%,
-      rgba(246, 247, 251, 0) 75%
-    ),
-    linear-gradient(100deg, rgba(56, 57, 175, 0.12), transparent 55%);
-}
-
-.heroContent {
-  width: 100%;
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: 7.5rem 24px 4.5rem;
-}
-
-.heroTitle,
-.heroText {
-  animation: rise 0.9s var(--ease) both;
-}
-
-.heroText {
-  animation-delay: 0.14s;
+.heroInner,
+.inviteInner {
+  max-width: 58%;
 }
 
 .heroTitle {
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  line-height: 1.04;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  max-width: 18ch;
-  color: var(--text);
+  margin: 1.2rem 0 1.4rem;
+  font-size: clamp(2.3rem, 6vw, 5.2rem);
 }
 
 .heroText {
-  margin-top: 24px;
-  max-width: 52ch;
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  max-width: 34rem;
+  margin-bottom: 1.8rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
   line-height: 1.6;
   color: var(--text-muted);
 }
 
-@keyframes heroZoom {
-  from { transform: scale(1.1); }
-  to { transform: scale(1); }
+.how {
+  min-height: 100svh;
+  padding-block: clamp(5rem, 12vh, 9rem);
 }
 
-@keyframes rise {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+.howInner {
+  margin-left: 42%;
 }
 
-/* ---------- 2. Fonctionnement ---------- */
-.fonctionnement {
-  padding: 100px 0;
+.infos {
+  border-top: 1px solid var(--line);
 }
 
-.fonctionnementGrid {
+.infos li {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.6vh, 1.8rem) 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.fonctionnementTitle {
-  position: sticky;
-  top: 7rem;
-  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
-  line-height: 1.1;
+.num {
+  padding-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+}
+
+.infos h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
   letter-spacing: -0.03em;
-  font-weight: 800;
-  color: var(--text);
 }
 
-.infoList {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  list-style: none;
+.infos h3 svg {
+  color: var(--accent);
 }
 
-/* Cartes décoratives : blanches, aucun effet de survol */
-.infoCard {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 32px 30px;
-  border-radius: var(--radius-card);
-}
-
-.infoIcon {
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  font-size: 24px;
-  background: var(--accent);
-  color: #fff;
-}
-
-.infoCard h3 {
-  font-size: 1.3rem;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-.infoCard p {
-  line-height: 1.7;
+.infos p {
+  max-width: 34rem;
+  line-height: 1.6;
   color: var(--text-muted);
 }
 
-/* ---------- 3. Invitation (repères de coin) ---------- */
-.invitation {
-  padding: 20px 0 110px;
+.invite {
+  min-height: 90svh;
+  display: flex;
+  align-items: flex-end;
+  padding-block: clamp(5rem, 12vh, 9rem);
 }
 
-.inviteBox {
-  padding: clamp(36px, 7vw, 88px);
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background: var(--ticks-bg), linear-gradient(135deg, #ffffff 0%, var(--surface-strong) 100%);
-  box-shadow: var(--shadow-md);
+.mega {
+  margin: 1.1rem 0 1.4rem;
+  font-size: clamp(2.4rem, 6.2vw, 5.4rem);
 }
 
-.inviteBox h2 {
-  max-width: 14ch;
-  font-size: clamp(2.1rem, 5vw, 3.8rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.inviteBox p {
-  margin-top: 22px;
-  max-width: 50ch;
-  font-size: 1.1rem;
-  line-height: 1.65;
-  color: var(--text-muted);
-}
-
-.inviteActions {
+.actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-  margin-top: 36px;
 }
 
-.btnGlass {
+.btnLine {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 14px 28px;
+  padding: 17px 28px;
+  border: 1.5px solid currentColor;
   border-radius: 999px;
-  background: #fff;
-  color: var(--text);
-  border: 1px solid var(--line);
   font-weight: 700;
-  font-size: 1rem;
   transition:
-    border-color 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
+    background 0.35s var(--ease),
+    color 0.35s var(--ease);
 }
 
-.btnGlass:hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-sm);
+.btnLine:hover {
+  background: var(--text);
+  color: var(--bg);
 }
 
-/* ---------- Apparition au scroll (seulement si le mouvement est autorisé) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .fonctionnementTitle,
-    .infoCard,
-    .inviteBox {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+@media (min-width: 1700px) {
+  .heroInner,
+  .inviteInner {
+    max-width: 52%;
+  }
 
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+  .howInner {
+    margin-left: 46%;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .heroImage,
-  .heroTitle,
-  .heroText {
-    animation: none;
+@media (min-width: 901px) and (max-width: 1180px) {
+  .heroInner,
+  .inviteInner {
+    max-width: 70%;
+  }
+
+  .howInner {
+    margin-left: 34%;
   }
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .fonctionnementGrid {
-    grid-template-columns: 1fr;
-    gap: 36px;
+@media (min-width: 901px) and (max-height: 760px) {
+  .hero {
+    padding-top: 96px;
   }
-  .fonctionnementTitle {
-    position: static;
-  }
-  .fonctionnement {
-    padding: 70px 0;
-  }
-  .invitation {
-    padding: 10px 0 80px;
+
+  .how,
+  .invite {
+    padding-block: 4.5rem;
   }
 }
 
-@media (max-width: 600px) {
-  .heroContent {
-    padding-top: 6.5rem;
-    padding-bottom: 3rem;
+@media (max-width: 900px) {
+  .heroInner,
+  .inviteInner {
+    max-width: 100%;
   }
-  .infoCard {
-    padding: 26px 22px;
-    gap: 16px;
+
+  .howInner {
+    margin-left: 0;
   }
-  .inviteActions > * {
+
+  .hero {
+    padding-top: 42svh;
+  }
+
+  .how,
+  .invite {
+    padding-top: 38svh;
+  }
+
+  .heroTitle {
+    font-size: clamp(2rem, 9vw, 3.2rem);
+  }
+
+  .h2 {
+    max-width: 100%;
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
+
+  .mega {
+    font-size: clamp(2.1rem, 10vw, 3.4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero,
+  .how,
+  .invite {
+    padding-inline: 16px;
+  }
+
+  .actions > * {
     flex: 1 1 100%;
+    justify-content: center;
   }
 }

@@ -1,31 +1,9 @@
 /* =====================================================
-   PAGE D'UN COURS  +  en-tête partagé avec la page d'un module
-   (blanc & tech) La couleur du cours arrive par --course
-   (style en ligne sur <main>).
+   COURS : carte du monde (niveaux) + arène des modules
 ===================================================== */
 .page {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  min-height: 100svh;
-  /* Version assombrie de la couleur du cours : lisible sur fond blanc,
-     et assez foncée pour porter du texte blanc (pastilles, numéros) */
-  --course-soft: color-mix(in srgb, var(--course, #3839af) 80%, #0b0f2a);
-}
-
-/* Lueur de la couleur du cours, en haut de page (discrète sur fond clair) */
-.page::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 560px;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    60% 100% at 80% 0%,
-    color-mix(in srgb, var(--course, #3839af) 22%, transparent),
-    transparent 72%
-  );
+  color: var(--text);
+  overflow-x: clip;
 }
 
 .container {
@@ -33,99 +11,187 @@
   margin-inline: auto;
 }
 
+/* Lien de sortie d'un niveau */
+.leave {
+  display: inline-block;
+  margin: 84px 0 0 clamp(18px, 4vw, 56px);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.25s var(--ease);
+}
+
+.leave:hover,
+.leave:focus-visible {
+  color: var(--orange);
+}
+
+/* ---------- Titre du cours ---------- */
 .hero {
-  padding: 7.5rem 0 1.5rem;
+  min-height: 82svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 130px clamp(18px, 4vw, 56px) clamp(2.5rem, 7vh, 5rem);
+}
+
+.heroInner {
+  max-width: 58%;
 }
 
 .back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 0.8rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .back:hover {
-  color: var(--accent);
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  padding: 0.4rem 0.95rem;
-  border: 1px solid color-mix(in srgb, var(--course, #3839af) 40%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--course, #3839af) 12%, #fff);
-  color: var(--course-soft);
-  font-size: 0.9rem;
-  font-weight: 700;
+  color: var(--orange);
 }
 
 .heroTitle {
-  max-width: 18ch;
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  line-height: 1.08;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text);
+  margin: 1rem 0 1.2rem;
+  font-size: clamp(2rem, 5vw, 4.2rem);
 }
 
 .heroLead {
-  max-width: 54ch;
-  margin-top: 1rem;
-  font-size: 1.1rem;
-  line-height: 1.65;
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
   color: var(--text-muted);
 }
 
-/* ---------- Progression du cours ---------- */
+/* Barre d'XP du cours */
 .progress {
   max-width: 28rem;
-  margin-top: 1.6rem;
+  margin-top: 1.8rem;
 }
 
 .progressBar {
-  height: 10px;
+  height: 14px;
   border-radius: 999px;
-  background: var(--surface-strong);
-  border: 1px solid var(--line);
+  background: var(--line);
   overflow: hidden;
 }
 
 .progressBar span {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: var(--course-soft);
-  transition: width 0.5s var(--ease);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--course, var(--accent)), var(--orange));
+  transition: width 1s var(--ease);
 }
 
 .progressText {
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
-/* ---------- Liste des modules ---------- */
+/* ---------- La carte ---------- */
+.map {
+  padding: clamp(4rem, 10vh, 7rem) clamp(18px, 4vw, 56px);
+  min-height: 100svh;
+}
+
+.mapInner {
+  max-width: 58%;
+}
+
 .levelsTitle {
-  margin-top: 1.5rem;
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  margin: 1rem 0 2rem;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
 }
 
 .levels {
+  position: relative;
   display: grid;
   gap: 0.9rem;
-  max-width: 54rem;
-  /* Marge : la carte active grossit et son halo ne doit pas être coupé */
-  padding: 1.2rem 0.5rem 3rem;
-  margin-inline: -0.5rem;
+}
+
+/* Chemin qui relie les niveaux */
+.levels::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  bottom: 28px;
+  width: 3px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(180deg, var(--line) 0 10px, transparent 10px 18px);
+}
+
+.levels > li {
+  position: relative;
+}
+
+/* =====================================================
+   MEDIA QUERIES
+===================================================== */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .heroInner,
+  .mapInner {
+    max-width: 70%;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .hero {
+    min-height: 70svh;
+    padding-top: 100px;
+  }
+
+  .map {
+    padding-block: 4rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .heroInner,
+  .mapInner {
+    max-width: 100%;
+  }
+
+  .hero {
+    padding-top: 40svh;
+  }
+
+  .map {
+    padding-top: 36svh;
+  }
+
+  .heroTitle {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .levelsTitle {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero,
+  .map {
+    padding-inline: 16px;
+  }
+
+  .leave {
+    margin-left: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressBar span {
+    transition: none;
+  }
 }

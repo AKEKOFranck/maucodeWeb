@@ -2,7 +2,7 @@
    ADMIN : gestion des annonces (blanc & tech)
 ===================================================== */
 .card {
-  background: #fff;
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
@@ -68,7 +68,7 @@
 .form input:focus-visible,
 .form textarea:focus-visible {
   border-color: var(--accent);
-  background: #fff;
+  background: var(--surface-solid);
 }
 
 .counter {
@@ -137,7 +137,7 @@
 }
 
 .ghost {
-  background: #fff;
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   color: var(--text);
 }
@@ -221,3 +221,4 @@
   margin-top: 0.2rem;
   accent-color: var(--accent);
 }
+/* Atelier : coins plus nets sur les boutons */

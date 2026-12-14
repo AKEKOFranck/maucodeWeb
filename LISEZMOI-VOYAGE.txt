@@ -1,0 +1,54 @@
+MAUCODE : NOUVELLE IDENTITÉ « ATELIER »
+=======================================
+Copie le contenu de ce dossier à la racine du projet (remplace les fichiers), puis :
+  supprime le dossier .next, npm install, npm run dev, et Ctrl+Maj+R dans le navigateur.
+
+CE QUI CHANGE (tout le langage visuel, pas une peau)
+- Fond papier blanc + sections « encre » indigo. Titres énormes (police Bricolage Grotesque,
+  chargée par app/layout.js), étiquettes mono, listes numérotées, filets fins. Plus de cartes
+  ombrées, plus de grille de points, plus de verre.
+- components/World3D : UNE sculpture 3D de particules (WebGL) qui change de forme pendant le
+  défilement (sphère, nœud, cube, hélice, anneau) et se disperse entre deux formes.
+  Elle suit la souris. Curseur orange sur ordinateur.
+  Une section choisit la forme avec des attributs HTML :
+     data-shape="0..4"  data-side="-1..1"  data-size="1"  data-theme="paper|ink"
+  Une page sans data-shape n'a pas de sculpture (elle reste propre).
+- Navigation : barre minimale + bouton Menu, menu plein écran avec liens géants.
+- Footer : bloc encre avec mot géant MAUCODE.
+- Accueil (app/page.js) : 5 chapitres. Académie (app/works) : parcours en index numéroté.
+
+PAS ENCORE REFAITS (ils reprennent les couleurs papier, mais gardent leur ancienne mise en page
+et n'ont pas de sculpture) : page d'un cours, module/jeu, studio, compte, à propos, connexion,
+cloche d'annonces. Leur CSS contient encore l'ancienne « peau 3D » : il faut les refaire.
+
+AJOUT : LES COURS EN MODE COMBAT
+- Carte du cours (app/works/[slug]) : chaque module est un NIVEAU sur un chemin, avec son boss.
+- Niveau (app/works/[slug]/[module]/Moduleflow.js) :
+    chapitre = un ENNEMI (la sculpture 3D change de forme). Tu lis la technique, tu cliques
+      « Lancer la technique » : l'ennemi tremble, sa barre de vie tombe à zéro.
+    quiz = le BOSS : tu choisis tes coups question par question, puis « Coup final ! ».
+      Le serveur corrige (comme avant), puis les touches et les ratés sont rejoués un par un
+      (le boss perd de la vie, tu perds des cœurs). Victoire = explosion de particules + étoiles.
+    exercice = mission bonus. Bilan = écran de victoire, niveau suivant.
+- Les règles ne changent pas : comptes, niveaux gratuits, verrouillage, correction du quiz par le serveur
+  (/api/quiz), progression, attestation. Les cœurs et les étoiles sont seulement visuels.
+- Non touchés : ModuleGate.js, lib/, api/, firestore.rules, next.config.mjs.
+
+AJOUT : STUDIO, À PROPOS, CONNEXION, COMPTE (même langage : papier / encre / sculpture 3D)
+- app/webPage : 5 chapitres (titre, formules, déroulé, réalisations, contact). RealisationsRail
+  devient une liste éditoriale (plus de JavaScript côté navigateur).
+- app/about : 3 chapitres. app/login : 2 grandes options (Google / Invité), logique inchangée
+  (redirection sécurisée, messages d'erreur).
+- app/compte : profil de joueur (niveau, XP, statistiques, bouton « Continuer »), formations,
+  trophées (vitrine dorée / grisée selon le palier), compte et sécurité. Calcul des trophées inchangé.
+- Pas encore refaits : /admin, page 404, attestation, vérification, PayBox.
+
+AJOUT : TOUT LE RESTE
+- 404 et page d'erreur : « Game over » / « Pause technique » sur fond encre avec la sculpture 3D.
+- ContactForm : boutons pilule, fenêtre « papier » identique sur fond clair ou sombre.
+- PayBox, AttestationPrompt, SignupBanner, PwaInstall, annonces (cloche et admin), notifications,
+  paiements admin, admin, attestation, vérification : couleurs en dur remplacées par les couleurs du thème,
+  verre et flou retirés, mêmes composants et même logique.
+- Lesson : l'ancienne « peau 3D » des illustrations est retirée (à plat).
+- La mise en page des pages /admin, /attestation et /verification est inchangée (ce sont des outils
+  fonctionnels) : seules les couleurs et les surfaces suivent la nouvelle identité.

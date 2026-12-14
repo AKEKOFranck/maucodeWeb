@@ -36,7 +36,7 @@
 }
 
 .kpi {
-  background: #fff;
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
@@ -60,7 +60,7 @@
 }
 
 .course {
-  background: #fff;
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
@@ -159,7 +159,7 @@
 .state {
   max-width: 520px;
   margin: 0 auto;
-  background: #fff;
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
@@ -195,3 +195,4 @@
     padding: 1.1rem;
   }
 }
+/* Atelier : coins plus nets sur les boutons */

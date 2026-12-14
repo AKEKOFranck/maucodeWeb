@@ -1,49 +1,46 @@
 /* =====================================================
-   BARRE DU HAUT : blanc & tech
-   Panneau blanc translucide, fine bordure, onglet actif indigo
+   NAVIGATION : une barre minimale + un menu plein écran
+   Le menu s'ouvre en cercle depuis le bouton, les liens sont énormes.
 ===================================================== */
 
 .wrapper {
   position: fixed;
-  top: 14px;
+  top: 0;
   left: 0;
   right: 0;
-  z-index: 50;
-  display: flex;
-  justify-content: center;
-  padding: 0 16px;
+  z-index: 100;
   pointer-events: none;
 }
 
 .nav {
-  pointer-events: auto;
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 24px;
-  width: 100%;
-  max-width: 920px;
-  padding: 8px 10px 8px 12px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: var(--shadow-md);
+  justify-content: space-between;
+  padding: 18px clamp(16px, 3vw, 40px);
+  color: var(--ink);
+  transition: color 0.4s var(--ease);
 }
 
-/* ---------- Logo ---------- */
+:global(html[data-nav="ink"]) .nav {
+  color: #f5f5fa;
+}
+
+.brand,
+.burger {
+  pointer-events: auto;
+}
 
 .brand {
+  position: relative;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--text);
+  font-family: var(--font-display);
   font-weight: 800;
-  font-size: 16px;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  border-radius: 12px;
+  font-size: 1.2rem;
+  letter-spacing: -0.04em;
+  color: inherit;
 }
 
 .mark {
@@ -51,196 +48,247 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  box-shadow: 0 4px 12px var(--accent-glow);
+  transition: transform 0.8s var(--ease);
+}
+
+.brand:hover .mark {
+  transform: rotate(360deg);
 }
 
 .brandText span {
-  color: var(--accent);
+  color: var(--orange);
 }
 
-/* ---------- Onglets ---------- */
-
-.list {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0 0 0 auto;
-  padding: 0;
-  list-style: none;
-}
-
-.pill {
-  display: block;
-  padding: 9px 18px;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    background 0.2s var(--ease),
-    color 0.2s var(--ease),
-    box-shadow 0.2s var(--ease);
-}
-
-.pill:hover {
-  background: var(--surface-strong);
-  color: var(--text);
-}
-
-/* Focus clavier : anneau indigo net */
-.pill:focus-visible {
-  outline: none;
-  color: var(--text);
-  background: var(--surface-strong);
-  box-shadow: 0 0 0 2px var(--accent);
-}
-
-/* Onglet de la page en cours */
-.pillActive,
-.pillActive:hover,
-.pillActive:focus-visible {
-  background: var(--accent);
-  color: #fff;
-  font-weight: 700;
-}
-
-.brand:focus-visible,
-.burger:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* ---------- Burger (mobile) ---------- */
+/* ---------- Bouton Menu ---------- */
 
 .burger {
   position: relative;
-  display: none;
-  margin-left: auto;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--surface-strong);
-  cursor: pointer;
-  flex-direction: column;
+  z-index: 3;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
+  padding: 12px 18px 12px 22px;
+  border-radius: 999px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.0);
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.burger:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.burgerLabel {
+  font-style: normal;
+}
+
+.burgerIcon {
+  display: grid;
   gap: 5px;
 }
 
-.burger span {
+.burgerIcon i {
   display: block;
-  width: 16px;
+  width: 18px;
   height: 2px;
-  border-radius: 2px;
-  background: var(--text);
-  transition: transform 0.25s var(--ease);
+  background: currentColor;
+  transition: transform 0.4s var(--ease);
 }
 
-.burger[aria-expanded="true"] span:first-of-type {
+.burger[aria-expanded="true"] {
+  color: #f5f5fa;
+}
+
+.burger[aria-expanded="true"] .burgerIcon i:first-child {
   transform: translateY(3.5px) rotate(45deg);
 }
 
-.burger[aria-expanded="true"] span:last-of-type {
+.burger[aria-expanded="true"] .burgerIcon i:last-child {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-/* Pastille d'annonces non lues */
 .burgerBadge {
   position: absolute;
-  top: -5px;
-  right: -5px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  box-sizing: border-box;
+  top: -6px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #fff;
   border-radius: 999px;
-  background: var(--danger);
+  background: var(--orange);
   color: #fff;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
   line-height: 1;
+}
+
+/* ---------- Menu plein écran ---------- */
+
+.list {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 84px clamp(20px, 6vw, 90px) 28px;
+  background: var(--ink);
+  color: #f5f5fa;
   pointer-events: none;
-  animation: badgePop 0.3s var(--ease);
+  clip-path: circle(0 at calc(100% - 70px) 40px);
+  transition: clip-path 0.9s var(--ease);
+  overflow-y: auto;
 }
 
-@keyframes badgePop {
-  from {
-    transform: scale(0.4);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+.listOpen {
+  clip-path: circle(150% at calc(100% - 70px) 40px);
+  pointer-events: auto;
 }
 
-/* ---------- Mobile ---------- */
+.list > li {
+  list-style: none;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(190, 195, 255, 0.16);
+}
+
+.pill {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2vw, 28px);
+  padding: clamp(6px, 1.4vh, 12px) 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, min(4.4vw, 7.2vh), 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: rgba(245, 245, 250, 0.82);
+  transform: translateY(105%);
+  transition:
+    transform 0.8s var(--ease),
+    color 0.3s var(--ease),
+    padding 0.4s var(--ease);
+}
+
+.listOpen .pill {
+  transform: none;
+  transition-delay: calc(0.12s + var(--i, 0) * 0.07s), 0s, 0s;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  color: var(--orange);
+  padding-left: clamp(8px, 1.5vw, 22px);
+  outline: none;
+}
+
+.pillActive {
+  color: #fff;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-bright);
+  transform: translateY(-1.2em);
+}
+
+/* Les éléments ajoutés par d'autres composants (cloche, connexion) */
+.list > li > a:not(.pill),
+.list > li > button {
+  color: rgba(245, 245, 250, 0.82);
+}
 
 @media (max-width: 640px) {
-  .wrapper {
-    top: 10px;
-    padding: 0 12px;
+  .burgerLabel {
+    display: none;
   }
 
   .burger {
-    display: flex;
-  }
-
-  /* Menu déroulant : fond quasi plein */
-  .list {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    margin: 0;
-    padding: 12px;
-    background: rgba(255, 255, 255, 0.98);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: var(--shadow-md);
-    opacity: 0;
-    transform: translateY(-6px);
-    visibility: hidden;
-    transition:
-      opacity 0.2s var(--ease),
-      transform 0.2s var(--ease),
-      visibility 0.2s;
-  }
-
-  .listOpen {
-    opacity: 1;
-    transform: none;
-    visibility: visible;
-  }
-
-  /* Cibles tactiles larges */
-  .pill {
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    padding: 12px 18px;
-    font-size: 16px;
+    padding: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pill,
-  .burger span,
-  .list {
+  .list,
+  .pill {
     transition: none;
   }
+}
 
-  .burgerBadge {
-    animation: none;
+/* Menu ouvert : logo et mot en clair (sinon encre sur encre) */
+.navOpen .brand {
+  color: #f5f5fa;
+}
+
+.navOpen .burger {
+  color: #f5f5fa;
+}
+
+/* Éléments ajoutés par d'autres composants (cloche, etc.) dans le menu */
+.list > li {
+  display: flex;
+  align-items: center;
+}
+
+.list > li > .pill {
+  flex: 1;
+}
+
+.list > li button {
+  margin: 0.7rem 0;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 12px 16px;
   }
+
+  .list {
+    padding: 76px 20px 24px;
+  }
+
+  .pill {
+    font-size: clamp(1.4rem, 7vw, 2rem);
+  }
+
+  .num {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .pill {
+    font-size: 1.4rem;
+    padding-block: 4px;
+  }
+
+  .list {
+    padding-top: 70px;
+  }
+}
+
+/* Cloche d'annonces dans le menu sombre */
+.list > li button {
+  background: rgba(245, 245, 250, 0.12);
+  color: #f5f5fa;
+}
+
+.list > li button:hover {
+  background: var(--orange);
+  color: #fff;
 }

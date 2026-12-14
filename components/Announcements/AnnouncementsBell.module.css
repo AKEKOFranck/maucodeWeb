@@ -42,7 +42,7 @@
   display: grid;
   place-items: center;
   border-radius: 999px;
-  border: 2px solid #fff;
+  border: 2px solid var(--bg);
   background: var(--danger);
   color: #fff;
   font-size: 11px;
@@ -52,7 +52,7 @@
 
 .panel {
   position: fixed;
-  top: 96px;
+  top: 84px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
@@ -60,7 +60,7 @@
   max-height: min(70vh, 560px);
   overflow-y: auto;
   padding: 1.1rem;
-  background: #fff;
+  background: var(--surface-solid);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -174,3 +174,4 @@
 @media (prefers-reduced-motion: reduce) {
   .panel { animation: none; }
 }
+/* Atelier : coins plus nets sur les boutons */

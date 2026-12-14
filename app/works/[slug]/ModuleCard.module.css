@@ -1,122 +1,138 @@
-/* Carte d'un module : une ligne avec numéro, titre, état (blanc & tech).
-   La couleur du cours vient de --course / --course-soft (définies dans ./page.module.css). */
+/* Un niveau sur la carte : pastille numérotée + titre + état du boss */
 .card {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
   align-items: center;
   gap: 1rem;
-  min-height: 76px;
-  padding: 1.1rem 1.3rem;
-  border: 1px solid var(--line);
+  padding: 0.8rem 1rem 0.8rem 0;
   border-radius: 18px;
-  background: #fff;
   color: var(--text);
-  box-shadow: var(--shadow-sm);
   transition:
-    transform 0.22s var(--ease),
-    box-shadow 0.22s var(--ease),
-    border-color 0.22s var(--ease);
+    transform 0.4s var(--ease),
+    background 0.3s var(--ease);
 }
 
-/* Seules les cartes cliquables réagissent : anneau indigo, comme les tuiles du Hub */
 a.card:hover,
 a.card:focus-visible {
-  transform: scale(1.02);
-  border-color: transparent;
-  box-shadow:
-    0 0 0 2px var(--accent),
-    0 18px 44px rgba(56, 57, 175, 0.18);
+  transform: translateX(8px);
+  background: rgba(131, 134, 255, 0.1);
   outline: none;
 }
 
+/* Pastille : le « nœud » du niveau */
 .num {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 12px;
-  background: var(--course-soft, var(--accent));
-  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--course, var(--accent));
   font-family: var(--font-mono);
+  font-size: 0.95rem;
   font-weight: 700;
+  color: var(--course, var(--accent));
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+a.card:hover .num {
+  background: var(--course, var(--accent));
+  color: #fff;
+}
+
+.done .num {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.locked {
+  opacity: 0.5;
+}
+
+.locked .num {
+  border-style: dashed;
+  border-color: var(--text-faint);
+  color: var(--text-faint);
 }
 
 .body {
-  flex: 1;
   min-width: 0;
 }
 
+.lvl {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
 .title {
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  margin: 0.2rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .desc {
-  margin-top: 0.25rem;
-  font-size: 0.95rem;
+  max-width: 30rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--text-muted);
 }
 
 .lockHint {
-  margin-top: 0.4rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
   color: var(--text-faint);
 }
 
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  flex-shrink: 0;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--accent);
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
-}
-
-.done {
-  border-color: rgba(18, 131, 74, 0.45);
-}
-
-.done .num {
-  background: var(--success);
+  color: var(--text-muted);
 }
 
 .done .status {
+  border-color: var(--success);
   color: var(--success);
 }
 
-.locked {
-  border-style: dashed;
-  background: var(--bg);
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-.locked .title {
-  color: var(--text-muted);
-}
-
-.locked .num {
-  background: var(--surface-strong);
-  color: var(--text-muted);
-}
-
-.locked .status {
-  color: var(--text-faint);
-}
-
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .card {
-    flex-wrap: wrap;
+    grid-template-columns: 48px 1fr;
+  }
+
+  .num {
+    width: 48px;
+    height: 48px;
   }
 
   .status {
-    margin-left: 3.5rem;
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .desc {
+    display: none;
   }
 }
 

@@ -1,76 +1,91 @@
 /* =====================================================
-   MAUCODE : DESIGN SYSTEM « BLANC & TECH »
-   Fond blanc cassé, grille de points, un seul accent :
-   l'indigo du logo. Focus très visible.
+   MAUCODE : IDENTITÉ « ATELIER » (éditoriale, 3D)
+   - Grandes surfaces blanches (papier) et encre indigo.
+   - Titres énormes, très serrés. Beaucoup de vide.
+   - Pas de cartes ombrées : des filets fins et des listes numérotées.
+   - Une seule sculpture 3D de particules (World3D) qui change de forme au défilement.
+   - Indigo du logo #3839af, blanc, orange #ff6a13 réservé à l'action.
 ===================================================== */
 
 :root {
   color-scheme: light;
 
-  /* ---------- Surfaces ---------- */
-  --bg: #f6f7fb;
+  --paper: #f5f5fa;
+  --ink: #0a0b2e;
+  --indigo: #3839af;
+  --orange: #ff6a13;
+
+  /* Surfaces et texte (thème « papier » par défaut) */
+  --bg: var(--paper);
   --bg-elevated: #ffffff;
   --surface: #ffffff;
-  --surface-strong: #eceefb;
+  --surface-strong: #ececf6;
   --surface-solid: #ffffff;
-  --line: #dde0f0;
+  --line: rgba(10, 11, 46, 0.14);
+  --text: var(--ink);
+  --text-muted: #51558a;
+  --text-faint: #8387b3;
 
-  /* ---------- Accents ---------- */
-  --accent: #3839af; /* indigo exact du logo */
-  --accent-bright: #4a4cd6;
-  --accent-strong: #2b2c8c;
-  --accent-glow: rgba(56, 57, 175, 0.28);
-  --cta: #e8710a; /* actions fortes : WhatsApp, "Lancer mon projet" */
-  --danger: #d92d20;
-  --success: #12834a;
+  --accent: var(--indigo);
+  --accent-bright: #5b5ef0;
+  --accent-strong: #26277f;
+  --accent-glow: rgba(56, 57, 175, 0.3);
+  --cta: var(--orange);
+  --cta-strong: #c24a00;
+  --danger: #d6382b;
+  --success: #12935a;
 
-  /* ---------- Texte ---------- */
-  --text: #0b0f2a;
-  --text-muted: #4b5170;
-  --text-faint: #6b7192;
-
-  /* ---------- Formes, ombres, mouvement ---------- */
   --radius-card: 18px;
   --radius-pill: 999px;
-  --container-width: 1240px;
+  --container-width: 1320px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --focus-scale: 1.02;
-  --shadow-sm: 0 1px 2px rgba(17, 24, 70, 0.06), 0 4px 14px rgba(17, 24, 70, 0.05);
-  --shadow-md: 0 2px 4px rgba(17, 24, 70, 0.05), 0 18px 44px rgba(17, 24, 70, 0.1);
+  --shadow-sm: 0 1px 2px rgba(10, 11, 46, 0.06);
+  --shadow-md: 0 14px 40px rgba(10, 11, 46, 0.1);
 
-  /* ---------- Police des données (chiffres, adresses, étiquettes) ---------- */
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
-    Consolas, monospace;
+  --font-display: var(--font-bricolage), var(--font-plus-jakarta), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* ---------- Repères de coin « tech » ----------
-     À utiliser ainsi :  background: var(--ticks-bg), var(--surface);  */
   --tick: var(--accent);
-  --ticks-bg:
-    linear-gradient(var(--tick), var(--tick)) left 10px top 10px / 14px 2px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) left 10px top 10px / 2px 14px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) right 10px top 10px / 14px 2px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) right 10px top 10px / 2px 14px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) left 10px bottom 10px / 14px 2px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) left 10px bottom 10px / 2px 14px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) right 10px bottom 10px / 14px 2px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) right 10px bottom 10px / 2px 14px no-repeat;
+  --ticks-bg: none;
 
-  /* ---------- Anciens noms (compatibilité des pages pas encore migrées) ---------- */
+  /* Anciens noms (pages pas encore migrées) */
   --background: var(--bg);
   --foreground: var(--text);
   --primary: var(--accent);
   --primary-dark: var(--accent-strong);
   --primary-light: rgba(56, 57, 175, 0.1);
-  --secondary: #c9cbf3;
-  --black: #0b0f2a;
-  --black-soft: #151a3d;
+  --secondary: #26277f;
+  --black: #0a0b2e;
+  --black-soft: #15164a;
   --white: #ffffff;
   --text-primary: var(--text);
   --text-secondary: var(--text-muted);
   --text-light: var(--text-faint);
-  --text-on-dark: #c7d2df;
+  --text-on-dark: #d4d8ff;
   --border: var(--line);
   --card-radius: var(--radius-card);
+}
+
+/* Section sombre : elle redéfinit les couleurs pour tout ce qu'elle contient */
+[data-theme="ink"] {
+  color-scheme: dark;
+  --bg: var(--ink);
+  --surface: #12134a;
+  --surface-strong: #1b1d66;
+  --line: rgba(190, 195, 255, 0.2);
+  --text: #f5f5fa;
+  --text-muted: #b6bae8;
+  --text-faint: #8a90cc;
+  --accent: #8386ff;
+  --accent-strong: #5b5ef0;
+  background: var(--ink);
+  color: var(--text);
+}
+
+[data-theme="paper"] {
+  background: var(--paper);
+  color: var(--text);
 }
 
 * {
@@ -82,8 +97,7 @@
 html {
   height: 100%;
   scroll-behavior: smooth;
-  background: var(--bg);
-  scrollbar-color: #c3c6e6 var(--bg);
+  background: var(--paper);
 }
 
 html,
@@ -94,30 +108,22 @@ body {
 }
 
 body {
-  position: relative;
   color: var(--text);
-  background: transparent;
+  background: var(--paper);
   font-family: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
-
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Grille de points fixe derrière tout le site : elle s'estompe vers le bas */
+/* Grain très léger : donne de la matière au papier */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 300;
   pointer-events: none;
-  background-image:
-    radial-gradient(800px 480px at 8% -10%, rgba(56, 57, 175, 0.09), transparent 65%),
-    radial-gradient(rgba(56, 57, 175, 0.2) 1px, transparent 1.3px);
-  background-size:
-    auto,
-    24px 24px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.14) 100%);
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.14) 100%);
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 a {
@@ -130,10 +136,12 @@ input,
 textarea,
 select {
   font: inherit;
+  color: inherit;
 }
 
 button {
   border: none;
+  background: none;
   cursor: pointer;
 }
 
@@ -145,26 +153,33 @@ ul {
   list-style: none;
 }
 
-/* ---------- Focus clavier : toujours visible ---------- */
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--orange);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--orange);
   color: #fff;
 }
 
-/* ---------- Lien « Aller au contenu » (accessibilité) ---------- */
+/* Le curseur système n'est caché QUE si le point orange est bien actif (classe posée par World3D) */
+@media (pointer: fine) {
+  html.has-dot,
+  html.has-dot a,
+  html.has-dot button {
+    cursor: none;
+  }
+}
+
 .skip-link {
   position: fixed;
   top: 12px;
   left: 12px;
-  z-index: 100;
+  z-index: 400;
   padding: 10px 18px;
   border-radius: var(--radius-pill);
-  background: var(--accent);
+  background: var(--orange);
   color: #fff;
   font-weight: 700;
   font-size: 14px;
@@ -180,43 +195,6 @@ ul {
   outline: none;
 }
 
-/* =====================================================
-   OUTILS RÉUTILISABLES
-===================================================== */
-
-/* Panneau blanc à fine bordure */
-.glass {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
-}
-
-/* Même panneau avec repères de coin (à réserver aux blocs importants) */
-.glass-ticks {
-  background: var(--ticks-bg), var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
-}
-
-/* Carte sélectionnable : grossit légèrement et s'entoure d'un anneau indigo */
-.console-card {
-  border-radius: var(--radius-card);
-  transition:
-    transform 0.22s var(--ease),
-    box-shadow 0.22s var(--ease);
-}
-
-.console-card:hover,
-.console-card:focus-visible {
-  transform: scale(var(--focus-scale));
-  box-shadow:
-    0 0 0 2px var(--accent),
-    0 20px 44px rgba(56, 57, 175, 0.18);
-  outline: none;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -226,6 +204,99 @@ ul {
   white-space: nowrap;
 }
 
+/* =====================================================
+   OUTILS RÉUTILISABLES
+===================================================== */
+
+/* Petite étiquette mono au-dessus d'un titre */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* Titre géant */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+/* Panneau plat : filet fin, pas d'ombre (les anciennes pages en héritent) */
+.glass,
+.glass-3d,
+.glass-ticks {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.console-card {
+  border-radius: var(--radius-card);
+  transition: transform 0.3s var(--ease);
+}
+
+.console-card:hover,
+.console-card:focus-visible {
+  transform: translateY(-4px);
+  outline: none;
+}
+
+/* Bouton pilule avec remplissage qui balaie au survol */
+.btn-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  color: #fff;
+  background: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.3s var(--ease);
+}
+
+.btn-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--orange);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease);
+}
+
+.btn-3d:hover::before {
+  transform: none;
+}
+
+.btn-3d.cta {
+  background: var(--orange);
+}
+
+.btn-3d.cta::before {
+  background: var(--ink);
+}
+
+/* Les anciennes pages (sections sans thème) reprennent le papier */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -237,9 +308,29 @@ ul {
     animation: none !important;
     transition: none !important;
   }
+}
 
-  .console-card:hover,
-  .console-card:focus-visible {
-    transform: none;
+/* =====================================================
+   ÉCHELLE DE TEXTE ET MEDIA QUERIES GLOBALES
+===================================================== */
+html {
+  font-size: 100%;
+}
+
+@media (min-width: 1700px) {
+  html {
+    font-size: 106%;
+  }
+}
+
+@media (max-width: 900px) {
+  html {
+    font-size: 96%;
+  }
+}
+
+@media (max-width: 380px) {
+  html {
+    font-size: 92%;
   }
 }

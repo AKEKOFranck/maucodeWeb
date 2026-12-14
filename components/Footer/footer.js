@@ -75,7 +75,7 @@ const brand = {
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-theme="ink">
       <div className={styles.footerContainer}>
 
         {/* FOOTER TOP */}
@@ -188,6 +188,9 @@ export default function Footer() {
         </div>
 
       </div>
+      <p className={styles.wordmark} aria-hidden="true">
+        MAUCODE
+      </p>
     </footer>
   );
 }

@@ -234,7 +234,7 @@ export default function CompteClient({ catalog }) {
 
   if (loading || !user) {
     return (
-      <main className={s.page}>
+      <main className={s.page} data-theme="ink">
         <p className={s.status} role="status">
           Chargement…
         </p>
@@ -260,11 +260,13 @@ export default function CompteClient({ catalog }) {
     }
   }
 
+  const pad = (n) => String(n + 1).padStart(2, "0");
+
   return (
     <main className={s.page}>
-      <div className={s.wrap}>
-        {/* ---------- PROFIL ---------- */}
-        <section className={`glass ${s.hero}`} aria-labelledby="compte-titre">
+      {/* ---------- PROFIL DU JOUEUR ---------- */}
+      <section className={s.hero} data-theme="ink" data-shape="4" data-side="1" aria-labelledby="compte-titre">
+        <div className={s.heroInner}>
           <div className={s.ringBox}>
             <svg className={s.ring} viewBox="0 0 132 132" aria-hidden="true">
               <circle className={s.ringTrack} cx="66" cy="66" r={RING_R} />
@@ -280,63 +282,58 @@ export default function CompteClient({ catalog }) {
             <div className={s.avatarBox}>
               <Avatar user={user} />
             </div>
-            <span className={s.levelBadge}>Niv. {ready ? level : "–"}</span>
+            <span className={s.levelBadge}>LVL {ready ? level : "–"}</span>
           </div>
 
-          <div className={s.heroInfo}>
-            <p className={s.kicker}>{ready ? levelTitle : "Profil"}</p>
-            <h1 id="compte-titre" className={s.name}>
-              {fullName || "Mon compte"}
-            </h1>
-            <p className={s.sub}>
-              {ready
-                ? `${points % LEVEL_STEP} / ${LEVEL_STEP} points vers le niveau ${level + 1}`
-                : "Chargement de ta progression…"}
-            </p>
-          </div>
+          <p className="eyebrow">{ready ? levelTitle : "Profil"}</p>
+          <h1 id="compte-titre" className={`display ${s.name}`}>
+            {fullName || "Mon compte"}
+          </h1>
+          <p className={s.sub}>
+            {ready
+              ? `${points % LEVEL_STEP} / ${LEVEL_STEP} points vers le niveau ${level + 1}`
+              : "Chargement de ta progression…"}
+          </p>
 
           <dl className={s.stats}>
-            <div className={s.stat}>
-              <dt>Modules validés</dt>
+            <div>
               <dd>{ready ? `${stats.done}/${stats.totalModules}` : "–"}</dd>
+              <dt>Niveaux battus</dt>
             </div>
-            <div className={s.stat}>
-              <dt>Sans faute</dt>
+            <div>
               <dd>{ready ? stats.perfect : "–"}</dd>
+              <dt>Sans faute</dt>
             </div>
-            <div className={s.stat}>
-              <dt>Trophées</dt>
+            <div>
               <dd>{ready ? `${unlockedCount}/${trophies.length}` : "–"}</dd>
+              <dt>Trophées</dt>
             </div>
-            <div className={s.stat}>
-              <dt>Points</dt>
+            <div>
               <dd>{ready ? points : "–"}</dd>
+              <dt>Points</dt>
             </div>
           </dl>
-        </section>
 
-        {/* ---------- REPRENDRE ---------- */}
-        <Link href={resumeHref} className={`console-card ${s.resume}`}>
-          <span className={s.resumeIcon} aria-hidden="true">
-            <FiBookOpen />
-          </span>
-          <span className={s.resumeText}>
-            <span className={s.resumeTitle}>{resumeTitle}</span>
-            <span className={s.resumeMeta}>{resumeMeta}</span>
-          </span>
-          <FiChevronRight className={s.resumeArrow} aria-hidden="true" />
-        </Link>
+          <Link href={resumeHref} className={s.resume}>
+            <span className={s.resumeText}>
+              <span className={s.resumeTitle}>{resumeTitle}</span>
+              <span className={s.resumeMeta}>{resumeMeta}</span>
+            </span>
+            <FiChevronRight className={s.resumeArrow} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
-        {/* ---------- MES FORMATIONS ---------- */}
-        <section className={s.section} aria-labelledby="formations-titre">
-          <div className={s.sectionHead}>
-            <h2 id="formations-titre" className={s.sectionTitle}>
-              Mes formations
-            </h2>
-          </div>
+      {/* ---------- MES FORMATIONS ---------- */}
+      <section className={s.block} data-theme="paper" data-shape="3" data-side="1" aria-labelledby="formations-titre">
+        <div className={s.blockInner}>
+          <p className="eyebrow">01 · Mes formations</p>
+          <h2 id="formations-titre" className={`display ${s.h2}`}>
+            Où tu <em>en es.</em>
+          </h2>
 
-          <ul className={s.courseGrid}>
-            {catalog.map((c) => {
+          <ul className={s.courses}>
+            {catalog.map((c, i) => {
               const total = c.modules.length;
               const d = stats.perCourse[c.slug] ?? 0;
               const complete = ready && total > 0 && d >= total;
@@ -344,61 +341,63 @@ export default function CompteClient({ catalog }) {
               const wantsAttestation = choices[c.slug] === "yes";
 
               return (
-                <li key={c.slug} className={`glass ${s.course}`} style={{ "--course": c.accent }}>
-                  <div className={s.courseTop}>
-                    <h3 className={s.courseName}>{c.software}</h3>
-                    <span className={s.courseState}>
-                      {!ready ? "…" : complete ? "Terminée" : d > 0 ? "En cours" : "Pas commencée"}
-                    </span>
-                  </div>
-
-                  <div className={s.courseBar}>
-                    <div
-                      className={s.barTrack}
-                      role="progressbar"
-                      aria-label={`Progression ${c.software}`}
-                      aria-valuemin={0}
-                      aria-valuemax={total}
-                      aria-valuenow={ready ? d : 0}
-                    >
-                      <div className={s.courseFill} style={{ width: ready ? `${pct}%` : "0%" }} />
+                <li key={c.slug} className={s.course} style={{ "--course": c.accent }}>
+                  <span className={s.num}>{pad(i)}</span>
+                  <div className={s.courseMain}>
+                    <div className={s.courseTop}>
+                      <h3 className={`display ${s.courseName}`}>{c.software}</h3>
+                      <span className={s.courseState}>
+                        {!ready ? "…" : complete ? "Terminée" : d > 0 ? "En cours" : "Pas commencée"}
+                      </span>
                     </div>
-                    <span className={s.barText}>
-                      {ready ? d : "–"} / {total}
-                    </span>
-                  </div>
 
-                  <div className={s.courseActions}>
-                    <Link href={`/works/${c.slug}`} className={s.ghost}>
-                      {complete ? "Revoir" : d > 0 ? "Continuer" : "Commencer"}
-                    </Link>
-
-                    {complete && (
-                      <Link
-                        href={wantsAttestation ? `/attestation/${encodeURIComponent(c.slug)}` : `/works/${c.slug}`}
-                        className={s.ghost}
+                    <div className={s.courseBar}>
+                      <div
+                        className={s.barTrack}
+                        role="progressbar"
+                        aria-label={`Progression ${c.software}`}
+                        aria-valuemin={0}
+                        aria-valuemax={total}
+                        aria-valuenow={ready ? d : 0}
                       >
-                        <FiAward aria-hidden="true" />
-                        {wantsAttestation ? "Obtenir mon attestation" : "Demander mon attestation"}
+                        <div className={s.courseFill} style={{ width: ready ? `${pct}%` : "0%" }} />
+                      </div>
+                      <span className={s.barText}>
+                        {ready ? d : "–"} / {total}
+                      </span>
+                    </div>
+
+                    <div className={s.courseActions}>
+                      <Link href={`/works/${c.slug}`} className={s.link}>
+                        {complete ? "Revoir" : d > 0 ? "Continuer" : "Commencer"} →
                       </Link>
-                    )}
+                      {complete && (
+                        <Link
+                          href={wantsAttestation ? `/attestation/${encodeURIComponent(c.slug)}` : `/works/${c.slug}`}
+                          className={s.link}
+                        >
+                          <FiAward aria-hidden="true" /> {wantsAttestation ? "Obtenir mon attestation" : "Demander mon attestation"}
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </li>
               );
             })}
           </ul>
-        </section>
+        </div>
+      </section>
 
-        {/* ---------- TROPHÉES ---------- */}
-        <section className={s.section} aria-labelledby="trophees-titre">
-          <div className={s.sectionHead}>
-            <h2 id="trophees-titre" className={s.sectionTitle}>
-              Trophées
-            </h2>
-            <p className={s.sectionMeta}>
-              {ready ? `${unlockedCount} débloqué${unlockedCount > 1 ? "s" : ""} sur ${trophies.length}` : ""}
-            </p>
-          </div>
+      {/* ---------- TROPHÉES ---------- */}
+      <section className={s.trophies} data-theme="ink" data-shape="0" data-side="1" aria-labelledby="trophees-titre">
+        <div className={s.trophiesInner}>
+          <p className="eyebrow">02 · Trophées</p>
+          <h2 id="trophees-titre" className={`display ${s.h2}`}>
+            Ta vitrine <em>de trophées.</em>
+          </h2>
+          <p className={s.sectionMeta}>
+            {ready ? `${unlockedCount} débloqué${unlockedCount > 1 ? "s" : ""} sur ${trophies.length}` : ""}
+          </p>
 
           {!ready ? (
             <div className={s.trophyGrid} aria-hidden="true">
@@ -454,12 +453,15 @@ export default function CompteClient({ catalog }) {
               })}
             </ul>
           )}
-        </section>
+        </div>
+      </section>
 
-        {/* ---------- COMPTE ET SÉCURITÉ ---------- */}
-        <section className={`glass ${s.account}`} aria-labelledby="securite-titre">
-          <h2 id="securite-titre" className={s.sectionTitle}>
-            Compte et sécurité
+      {/* ---------- COMPTE ET SÉCURITÉ ---------- */}
+      <section className={s.account} data-theme="paper" data-shape="2" data-side="1" aria-labelledby="securite-titre">
+        <div className={s.blockInner}>
+          <p className="eyebrow">03 · Compte</p>
+          <h2 id="securite-titre" className={`display ${s.h2}`}>
+            Compte <em>et sécurité.</em>
           </h2>
 
           <div className={s.row}>
@@ -470,12 +472,7 @@ export default function CompteClient({ catalog }) {
               </span>
             </div>
             {email && (
-              <button
-                type="button"
-                className={s.ghost}
-                onClick={() => setShowEmail((v) => !v)}
-                aria-pressed={showEmail}
-              >
+              <button type="button" className={s.ghost} onClick={() => setShowEmail((v) => !v)} aria-pressed={showEmail}>
                 {showEmail ? <FiEyeOff aria-hidden="true" /> : <FiEye aria-hidden="true" />}
                 {showEmail ? "Masquer" : "Afficher"}
               </button>
@@ -483,8 +480,7 @@ export default function CompteClient({ catalog }) {
           </div>
 
           <p className={s.note}>
-            Tes scores sont corrigés par nos serveurs : ils ne peuvent pas être inventés depuis le
-            navigateur.
+            Tes scores sont corrigés par nos serveurs : ils ne peuvent pas être inventés depuis le navigateur.
           </p>
 
           <div className={s.actions}>
@@ -506,12 +502,7 @@ export default function CompteClient({ catalog }) {
                 <button type="button" className={s.danger} onClick={handleLogout} disabled={leaving}>
                   {leaving ? "Déconnexion…" : "Oui, me déconnecter"}
                 </button>
-                <button
-                  type="button"
-                  className={s.ghost}
-                  onClick={() => setConfirming(false)}
-                  disabled={leaving}
-                >
+                <button type="button" className={s.ghost} onClick={() => setConfirming(false)} disabled={leaving}>
                   Annuler
                 </button>
               </div>
@@ -523,8 +514,8 @@ export default function CompteClient({ catalog }) {
               {logoutError}
             </p>
           )}
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

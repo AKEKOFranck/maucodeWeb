@@ -1,6 +1,6 @@
 .banner {
   position: fixed;
-  top: 96px; /* juste sous la barre de navigation : ajuste si besoin */
+  top: 84px; /* juste sous la barre de navigation : ajuste si besoin */
   left: 50%;
   transform: translateX(-50%);
   z-index: 40;
@@ -9,12 +9,10 @@
   align-items: center;
   gap: 16px;
   padding: 14px 16px 14px 22px;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   border-left: 4px solid var(--accent);
   border-radius: 16px;
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
   box-shadow: var(--shadow-md);
   animation: slideIn 0.5s var(--ease) both;
 }
@@ -75,3 +73,4 @@
   }
   .actions { justify-content: space-between; }
 }
+/* Atelier : coins plus nets sur les boutons */

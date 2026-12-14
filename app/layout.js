@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navigation from "@/components/Navigation/navigation";
@@ -7,6 +7,7 @@ import { NotificationsProvider } from "@/components/Notifications/notifications"
 import { AuthProvider } from "@/components/AuthProvider/AuthProvider";
 import SignupBanner from "@/components/SignupBanner/SignupBanner";
 import PwaInstall from "@/components/PwaInstall/PwaInstall";
+import World3D from "@/components/World3D/World3D";
 import { getNewModules } from "@/lib/data/modules";
 import {
   SITE_URL,
@@ -21,6 +22,12 @@ export const revalidate = 3600;
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
@@ -40,11 +47,11 @@ const SHARE_IMAGE = "/main.jpg";
 
 // Thème sombre : colore la barre du navigateur sur mobile
 // (étape 2 : passera au thème blanc)
-// Thème blanc : colore la barre du navigateur sur mobile
+// Thème « nuit indigo » : colore la barre du navigateur sur mobile
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f6f7fb",
+  themeColor: "#f5f5fa",
   colorScheme: "light",
 };
 
@@ -173,9 +180,10 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="fr"
-      className={`${plusJakarta.variable} ${geistMono.variable}`}
+      className={`${plusJakarta.variable} ${geistMono.variable} ${bricolage.variable}`}
     >
       <body>
+        <World3D />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

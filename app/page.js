@@ -23,22 +23,6 @@ import { useAuth } from "@/components/AuthProvider/AuthProvider";
 import { whatsappLink, WHATSAPP_SITE_MESSAGE } from "@/lib/config";
 
 /* =====================================================
-   L'IMAGE DU BAS DE LA PAGE
-   Pour changer l'image : mets ton fichier dans /public
-   puis change "src" (par exemple "/ma-photo.jpg").
-   Pour ne rien afficher : mets src: null.
-   title / text : texte par-dessus l'image (laisse "" pour aucun texte).
-   Conseil : évite les espaces dans les noms de fichiers
-   (ex. "fond-main-3.png" plutôt que "fondMain (3).png").
-===================================================== */
-const BOTTOM_IMAGE = {
-  src: "/fondMain (3).png",
-  alt: "Ambiance Maucode : formation et création de sites web",
-  title: "",
-  text: "",
-};
-
-/* =====================================================
    LES IMAGES DES TUILES DU HUB
    Mets tes fichiers directement dans /public, puis change
    les noms ci-dessous. Mets null pour garder le simple dégradé.
@@ -172,8 +156,6 @@ const SITES = [
   },
 ];
 
-const CATEGORIES = ["Toutes", ...Array.from(new Set(SITES.map((s) => s.category)))];
-
 const KINDS = [
   { id: "all", label: "Tous les sites" },
   { id: "client", label: "Projets clients" },
@@ -301,49 +283,13 @@ function buildTiles(user) {
 }
 
 /* =====================================================
-   PETITS COMPOSANTS D'ANIMATION
+   PETITS COMPOSANTS
 ===================================================== */
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* Apparition douce quand l'élément entre dans l'écran */
-function Reveal({ children, className = "", delay = 0 }) {
-  const ref = useRef(null);
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
-      setOn(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setOn(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.12 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`${styles.reveal} ${on ? styles.revealIn : ""} ${className}`}
-      style={{ "--d": `${delay}ms` }}
-    >
-      {children}
-    </div>
-  );
-}
 
 /* Chiffre qui monte jusqu'à sa valeur */
 function CountUp({ to }) {
@@ -365,11 +311,10 @@ function CountUp({ to }) {
         if (!entry.isIntersecting) return;
         io.disconnect();
         const start = performance.now();
-        const duration = 1200;
+        const duration = 1400;
         const tick = (now) => {
           const p = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setN(Math.round(to * eased));
+          setN(Math.round(to * (1 - Math.pow(1 - p, 4))));
           if (p < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -389,26 +334,22 @@ function CountUp({ to }) {
 /* Écran d'ouverture : ne se rejoue pas quand on revient sur l'accueil dans le site */
 let splashPlayed = false;
 
+const pad = (n) => String(n + 1).padStart(2, "0");
+
 /* =====================================================
-   PAGE D'ACCUEIL : LE HUB
+   PAGE D'ACCUEIL : 5 CHAPITRES
+   Chaque <section data-shape> donne sa forme à la sculpture 3D (World3D).
+   0 sphère · 1 nœud · 2 cube · 3 hélice · 4 anneau
 ===================================================== */
 export default function Home() {
   const { user } = useAuth();
 
   const [showSplash, setShowSplash] = useState(!splashPlayed);
-  // Les textes du hero attendent la fin de l'écran d'ouverture
-  const [base] = useState(showSplash ? "2s" : "0.1s");
-
+  const [base] = useState(showSplash ? "2s" : "0.15s");
   const [kind, setKind] = useState("all");
-  const [category, setCategory] = useState("Toutes");
-
-  // Tuile sélectionnée dans le Hub
-  const [active, setActive] = useState(0);
-  const tileRefs = useRef([]);
-  const tapRef = useRef(null);
+  const [open, setOpen] = useState(0);
 
   const tiles = buildTiles(user);
-  const tile = tiles[active] || tiles[0];
 
   useEffect(() => {
     if (!showSplash) return;
@@ -427,47 +368,7 @@ export default function Home() {
     };
   }, [showSplash]);
 
-  const visibleSites = SITES.filter(
-    (s) =>
-      (kind === "all" || s.kind === kind) &&
-      (category === "Toutes" || s.category === category)
-  );
-
-  /* Flèches ← → : on passe d'une tuile à l'autre (le focus sélectionne la tuile) */
-  const onRailKeyDown = (e) => {
-    const last = tiles.length - 1;
-    const current = tileRefs.current.indexOf(document.activeElement);
-    const from = current === -1 ? active : current;
-
-    let next = null;
-    if (e.key === "ArrowRight") next = Math.min(from + 1, last);
-    else if (e.key === "ArrowLeft") next = Math.max(from - 1, 0);
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = last;
-    if (next === null) return;
-
-    e.preventDefault();
-    tileRefs.current[next]?.focus();
-  };
-
-  /* Sur écran tactile : 1er appui = sélectionner la tuile, 2e appui = l'ouvrir */
-  const onTilePointerDown = (e, i) => {
-    tapRef.current = { touch: e.pointerType === "touch", wasActive: i === active };
-  };
-
-  const onTileClick = (e, i) => {
-    const tap = tapRef.current;
-    tapRef.current = null;
-    if (tap && tap.touch && !tap.wasActive) {
-      e.preventDefault();
-      setActive(i);
-    }
-  };
-
-  const PrimaryTag = tile.external ? "a" : Link;
-  const primaryExtra = tile.external
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
+  const visibleSites = SITES.filter((s) => kind === "all" || s.kind === kind);
 
   return (
     <main className={styles.main}>
@@ -494,127 +395,104 @@ export default function Home() {
         </div>
       )}
 
-      {/* ---------- 1. Le Hub ---------- */}
-      <section className={styles.hero}>
-        <Image
-          src="/main.jpg"
-          alt=""
-          aria-hidden="true"
-          fill
-          priority
-          sizes="100vw"
-          className={styles.heroImage}
-        />
-        <div className={styles.heroShade} />
-
-        {/* Lueur de fond : change de couleur selon la tuile sélectionnée */}
-        <div className={styles.ambient} aria-hidden="true">
-          {tiles.map((t, i) => (
-            <span
-              key={t.id}
-              className={`${styles.glow} ${i === active ? styles.glowOn : ""}`}
-              style={{ "--from": t.from, "--to": t.to }}
-            />
-          ))}
-        </div>
-
-        <div className={styles.heroContent} style={{ "--base": base }}>
-          <div className={`${styles.heroHead} ${styles.rise}`} style={{ "--i": 0 }}>
-            <h1 className={styles.heroTitle}>Maîtrisez Office. Lancez votre site.</h1>
-            <p className={styles.heroText}>
-              La plateforme qui forme aux bases d&apos;Office et crée les sites web des
-              entrepreneurs.
-            </p>
-          </div>
-
-          {/* Rangée de tuiles */}
-          <div
-            className={`${styles.rail} ${styles.rise}`}
-            style={{ "--i": 1 }}
-            role="group"
-            aria-label="Choisir une section"
-            onKeyDown={onRailKeyDown}
-          >
-            {tiles.map((t, i) => {
-              const Tag = t.external ? "a" : Link;
-              const extra = t.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {};
-              const Icon = t.icon;
-
-              return (
-                <Tag
-                  key={t.id}
-                  ref={(el) => {
-                    tileRefs.current[i] = el;
-                  }}
-                  href={t.href}
-                  className={`${styles.tile} ${i === active ? styles.tileActive : ""}`}
-                  style={{ "--from": t.from, "--to": t.to }}
-                  aria-label={`${t.name} : ${t.meta}`}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onPointerDown={(e) => onTilePointerDown(e, i)}
-                  onClick={(e) => onTileClick(e, i)}
-                  {...extra}
-                >
-                  {t.image && (
-                    <Image
-                      src={t.image}
-                      alt=""
-                      aria-hidden="true"
-                      fill
-                      sizes="(max-width: 860px) 58vw, 214px"
-                      className={styles.tileImage}
-                    />
-                  )}
-                  <span className={styles.tileIcon} aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <span className={styles.tileName}>{t.name}</span>
-                  <span className={styles.tileMeta}>{t.meta}</span>
-                </Tag>
-              );
-            })}
-          </div>
-
-          <p className={styles.hint} aria-hidden="true">
-            Utilisez les flèches ← → du clavier pour naviguer
-          </p>
-
-          {/* Panneau de détail de la tuile sélectionnée */}
-          <div
-            className={`glass ${styles.panel} ${styles.rise}`}
-            style={{ "--i": 2 }}
-            role="region"
-            aria-live="polite"
-            aria-label="Détails de la sélection"
-          >
-            <div className={styles.panelBody} key={tile.id}>
-              <h2>{tile.name}</h2>
-              <p>{tile.text}</p>
-              <div className={styles.panelActions}>
-                <PrimaryTag href={tile.href} className={styles.btnPrimary} {...primaryExtra}>
-                  {tile.cta}
-                </PrimaryTag>
-
-                {tile.secondary?.type === "contact" && (
-                  <ContactForm
-                    label={tile.secondary.label}
-                    variant="dark"
-                    defaultBesoin={tile.secondary.besoin}
-                  />
-                )}
-              </div>
+      {/* ---------- 01 · Titre ---------- */}
+      <section className={styles.hero} data-theme="paper" data-shape="0" data-side="1" style={{ "--base": base }}>
+        <div className={styles.heroInner}>
+          <p className="eyebrow">Maucode · Formation &amp; sites web</p>
+          <h1 className={`display ${styles.heroTitle}`}>
+            <span className={styles.line}>
+              <span style={{ "--l": 0 }}>Maîtrisez</span>
+            </span>
+            <span className={styles.line}>
+              <span style={{ "--l": 1 }}>Office.</span>
+            </span>
+            <span className={styles.line}>
+              <span style={{ "--l": 2 }}>
+                Lancez <em>votre site.</em>
+              </span>
+            </span>
+          </h1>
+          <div className={styles.heroFoot}>
+            <p className={styles.heroText}>Des cours qui se jouent comme un jeu, et des sites web qui donnent envie de cliquer.</p>
+            <div className={styles.heroActions}>
+              <Link href="/works" className={styles.btnDark}>
+                Commencer gratuitement <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/webPage" className={styles.btnLine}>
+                Voir le studio
+              </Link>
             </div>
           </div>
         </div>
+        <p className={styles.scrollHint} aria-hidden="true">
+          Défiler ↓
+        </p>
       </section>
 
-      {/* ---------- 2. Chiffres ---------- */}
-      <section className={styles.stats} aria-label="Maucode en chiffres">
-        <div className={styles.container}>
-          <ul className={`glass ${styles.statList}`}>
+      {/* ---------- 02 · Les cinq portes ---------- */}
+      <section className={styles.doors} data-theme="ink" data-shape="1" data-side="-1" aria-labelledby="doors-title">
+        <div className={styles.doorsInner}>
+          <p className="eyebrow">01 · Par où commencer</p>
+          <h2 id="doors-title" className={`display ${styles.h2}`}>
+            Cinq portes. <em>Une seule plateforme.</em>
+          </h2>
+
+          <ul className={styles.index}>
+            {tiles.map((t, i) => {
+              const isOpen = open === i;
+              const Tag = t.external ? "a" : Link;
+              const extra = t.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+              return (
+                <li
+                  key={t.id}
+                  className={`${styles.row} ${isOpen ? styles.rowOpen : ""}`}
+                  onMouseEnter={() => setOpen(i)}
+                  onFocus={() => setOpen(i)}
+                >
+                  <Tag href={t.href} className={styles.rowHead} {...extra}>
+                    <span className={styles.rowNum}>{pad(i)}</span>
+                    <span className={`display ${styles.rowName}`}>{t.name}</span>
+                    <span className={styles.rowMeta}>{t.meta}</span>
+                    <span className={styles.rowArrow} aria-hidden="true">
+                      ↗
+                    </span>
+                  </Tag>
+                  <div className={styles.rowBody} aria-hidden={!isOpen}>
+                    <div className={styles.rowBodyInner}>
+                      <p>{t.text}</p>
+                      {t.secondary?.type === "contact" && (
+                        <ContactForm label={t.secondary.label} variant="dark" defaultBesoin={t.secondary.besoin} />
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- 03 · Pourquoi ---------- */}
+      <section className={styles.why} data-theme="paper" data-shape="2" data-side="1" aria-labelledby="why-title">
+        <div className={styles.whyInner}>
+          <p className="eyebrow">02 · Pourquoi Maucode</p>
+          <h2 id="why-title" className={`display ${styles.h2}`}>
+            Apprendre simplement. <em>Construire en ligne.</em>
+          </h2>
+
+          <ol className={styles.pillars}>
+            {PILLARS.map((p, i) => (
+              <li key={p.title}>
+                <span className={styles.pillarNum}>{pad(i)}</span>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <ul className={styles.statList}>
             <li>
               <strong>
                 <CountUp to={SITES.length} />
@@ -633,265 +511,93 @@ export default function Home() {
               </strong>
               <span>concepts créés</span>
             </li>
-            <li>
-              <strong>
-                <CountUp to={3} />
-              </strong>
-              <span>formations Office</span>
-            </li>
           </ul>
         </div>
       </section>
 
-      {/* ---------- 3. Pourquoi Maucode ---------- */}
-      <section className={styles.intro}>
-        <div className={styles.container}>
-          <Reveal>
-            <h2 className={styles.sectionTitle}>
-              Maucode, c&apos;est apprendre simplement et construire en ligne.
-            </h2>
-            <p className={styles.sectionLead}>
-              Nous enseignons les bases d&apos;Office à ceux qui veulent gagner en
-              autonomie, et nous réalisons des sites web pour ceux qui veulent exister
-              sur internet.
-            </p>
-          </Reveal>
+      {/* ---------- 04 · Réalisations ---------- */}
+      <section id="realisations" className={styles.work} data-theme="ink" data-shape="3" data-side="1" aria-labelledby="work-title">
+        <div className={styles.workInner}>
+          <p className="eyebrow">03 · Réalisations</p>
+          <h2 id="work-title" className={`display ${styles.h2}`}>
+            Des sites qui donnent <em>envie de cliquer.</em>
+          </h2>
 
-          <div className={styles.pillars}>
-            {PILLARS.map((p, i) => {
-              const Icon = p.icon;
-              return (
-                <Reveal key={p.title} delay={i * 110} className={`glass ${styles.pillar}`}>
-                  <span className={styles.pillarIcon} aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- 4. Nos réalisations ---------- */}
-      <section id="realisations" className={styles.showcase}>
-        <div className={styles.container}>
-          <Reveal>
-            <h2 className={styles.sectionTitle}>Des sites web qui donnent envie de cliquer</h2>
-            <p className={styles.sectionLead}>
-              Voici nos réalisations : des projets livrés à de vrais clients et des
-              concepts créés pour montrer ce dont nous sommes capables.
-            </p>
-          </Reveal>
-
-          <div className={styles.filters}>
-            <div className={styles.segment} role="tablist" aria-label="Type de site">
-              {KINDS.map((k) => (
-                <button
-                  key={k.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={kind === k.id}
-                  className={`${styles.segBtn} ${kind === k.id ? styles.segActive : ""}`}
-                  onClick={() => setKind(k.id)}
-                >
-                  {k.label}
-                </button>
-              ))}
-            </div>
-
-            <div className={styles.chips} aria-label="Catégorie">
-              {CATEGORIES.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-pressed={category === c}
-                  className={`${styles.chip} ${category === c ? styles.chipActive : ""}`}
-                  onClick={() => setCategory(c)}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {visibleSites.length === 0 ? (
-            <p className={styles.empty}>
-              Aucun site dans cette sélection pour le moment.{" "}
+          <div className={styles.segment} role="tablist" aria-label="Type de site">
+            {KINDS.map((k) => (
               <button
+                key={k.id}
                 type="button"
-                className={styles.linkBtn}
-                onClick={() => {
-                  setKind("all");
-                  setCategory("Toutes");
-                }}
+                role="tab"
+                aria-selected={kind === k.id}
+                className={`${styles.segBtn} ${kind === k.id ? styles.segActive : ""}`}
+                onClick={() => setKind(k.id)}
               >
-                Tout afficher
+                {k.label}
               </button>
-            </p>
-          ) : (
-            <div className={styles.grid}>
-              {visibleSites.map((site, i) => (
+            ))}
+          </div>
+
+          <ul className={styles.projects}>
+            {visibleSites.map((site, i) => (
+              <li key={site.url}>
                 <a
-                  key={site.url}
                   href={site.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.card}
-                  style={{ "--i": i }}
+                  className={styles.project}
                   aria-label={`${site.name} : voir le site`}
                 >
-                  <div
-                    className={styles.thumb}
-                    style={{ "--from": site.from, "--to": site.to }}
-                  >
-                    <div className={styles.browserBar}>
-                      <i />
-                      <i />
-                      <i />
-                      <span>{new URL(site.url).host}</span>
-                    </div>
-                    {site.image ? (
-                      <Image
-                        src={site.image}
-                        alt={`Aperçu du site ${site.name}`}
-                        fill
-                        sizes="(max-width: 700px) 100vw, 380px"
-                        className={styles.thumbImage}
-                      />
-                    ) : (
-                      <span className={styles.thumbEmoji} aria-hidden="true">
-                        {site.emoji}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className={styles.cardBody}>
-                    <div className={styles.badges}>
-                      <span
-                        className={`${styles.badge} ${
-                          site.kind === "client" ? styles.badgeClient : styles.badgeConcept
-                        }`}
-                      >
-                        {site.kind === "client" ? "Projet client" : "Concept fictif"}
-                      </span>
-                      <span className={styles.badgeCat}>{site.category}</span>
-                    </div>
-                    <h3>{site.name}</h3>
-                    <p>{site.text}</p>
-                    <span className={styles.cardLink}>
-                      Voir le site <span aria-hidden="true">↗</span>
-                    </span>
-                  </div>
+                  <span className={styles.projNum}>{pad(i)}</span>
+                  <span className={`display ${styles.projName}`}>{site.name}</span>
+                  <span className={styles.projMeta}>
+                    {site.kind === "client" ? "Client" : "Concept"} · {site.category}
+                  </span>
+                  <span className={styles.projSwatch} style={{ "--from": site.from, "--to": site.to }} aria-hidden="true" />
+                  <span className={styles.projArrow} aria-hidden="true">
+                    ↗
+                  </span>
                 </a>
-              ))}
-            </div>
-          )}
-
-          <p className={styles.moreSites}>
-            Toute la vitrine :{" "}
-            <a href="https://maucode-vitrine.vercel.app/" target="_blank" rel="noopener noreferrer">
-              maucode-vitrine.vercel.app
-            </a>
-          </p>
+              </li>
+            ))}
+          </ul>
+          {visibleSites.length === 0 && <p className={styles.empty}>Aucun site dans cette sélection.</p>}
         </div>
       </section>
 
-      {/* ---------- 5. Nos services ---------- */}
-      <section className={styles.services}>
-        <div className={styles.container}>
-          <Reveal>
-            <h2 className={styles.sectionTitle}>Nos services</h2>
-          </Reveal>
+      {/* ---------- 05 · Action ---------- */}
+      <section className={styles.final} data-theme="paper" data-shape="4" data-side="1" aria-labelledby="final-title">
+        <div className={styles.finalInner}>
+          <p className="eyebrow">04 · Votre tour</p>
+          <h2 id="final-title" className={`display ${styles.mega}`}>
+            Votre site, <em>le prochain.</em>
+          </h2>
 
-          <div className={styles.serviceGrid}>
-            <Reveal className={`glass ${styles.serviceCard}`}>
+          <div className={styles.services}>
+            <div>
               <h3>Formation Office</h3>
-              <p>
-                Une formation claire pour travailler plus vite et sans stress sur les
-                outils du quotidien.
-              </p>
-              <ul>
-                <li>Word : documents, mise en page, courriers</li>
-                <li>Excel : tableaux, formules, graphiques</li>
-                <li>PowerPoint : présentations qui se lisent bien</li>
-                <li>Exercices pratiques et suivi personnalisé</li>
-              </ul>
-              <Link href="/works" className={styles.serviceLink}>
-                Voir les formations →
-              </Link>
-            </Reveal>
-
-            <Reveal delay={120} className={`glass ${styles.serviceCard}`}>
-              <h3>Création de site web</h3>
-              <p>Un site qui présente votre activité et donne envie de vous contacter.</p>
-              <ul>
-                <li>Site vitrine et page de présentation</li>
-                <li>Design adapté au mobile</li>
-                <li>Chargement rapide</li>
-                <li>Mise en ligne et accompagnement</li>
-              </ul>
-              <Link href="/webPage" className={styles.serviceLink}>
-                Découvrir la création de site →
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- 6. Appel à l'action ---------- */}
-      <section className={styles.cta}>
-        <div className={styles.container}>
-          <Reveal className={styles.ctaBox}>
-            <h2>Votre site peut être le prochain de cette liste.</h2>
-            <p>
-              Dites-nous ce que vous voulez créer. Nous vous répondons sur WhatsApp.
-            </p>
-            <div className={styles.ctaActions}>
-              <ContactForm
-                label="Demander un site"
-                variant="primary"
-                defaultBesoin={BESOIN_SITE}
-              />
-              <a
-                href={whatsappLink(WHATSAPP_SITE_MESSAGE)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.btnGlass}
-              >
-                Écrire sur WhatsApp
-              </a>
-              <Link href="/works" className={styles.btnGlass}>
-                Voir les formations
+              <p>Word, Excel, PowerPoint pas à pas. Premier module gratuit, sans compte.</p>
+              <Link href="/works" className={styles.textLink}>
+                Voir les formations <span aria-hidden="true">→</span>
               </Link>
             </div>
-          </Reveal>
+            <div>
+              <h3>Création de site web</h3>
+              <p>Un site vitrine rapide, adapté au mobile, mis en ligne avec vous.</p>
+              <Link href="/webPage" className={styles.textLink}>
+                Découvrir le studio <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className={styles.finalActions}>
+            <ContactForm label="Demander un site" variant="primary" defaultBesoin={BESOIN_SITE} />
+            <a href={whatsappLink(WHATSAPP_SITE_MESSAGE)} target="_blank" rel="noopener noreferrer" className={styles.btnLine}>
+              Écrire sur WhatsApp
+            </a>
+          </div>
         </div>
       </section>
-
-      {/* ---------- 7. Image du bas de page (voir BOTTOM_IMAGE en haut du fichier) ---------- */}
-      {BOTTOM_IMAGE.src && (
-        <section className={styles.bottomImage} aria-label="Illustration">
-          <div className={styles.container}>
-            <Reveal className={styles.bottomFrame}>
-              <Image
-                src={BOTTOM_IMAGE.src}
-                alt={BOTTOM_IMAGE.alt}
-                fill
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                className={styles.bottomPhoto}
-              />
-              {(BOTTOM_IMAGE.title || BOTTOM_IMAGE.text) && (
-                <div className={styles.bottomCaption}>
-                  {BOTTOM_IMAGE.title && <h2>{BOTTOM_IMAGE.title}</h2>}
-                  {BOTTOM_IMAGE.text && <p>{BOTTOM_IMAGE.text}</p>}
-                </div>
-              )}
-            </Reveal>
-          </div>
-        </section>
-      )}
     </main>
   );
 }

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { FiMonitor, FiCalendar, FiCode } from "react-icons/fi";
 import ContactForm from "@/components/ContactForm/contactform";
 import { whatsappLink, WHATSAPP_GENERAL_MESSAGE } from "@/lib/config";
@@ -29,81 +28,69 @@ const infos = [
   },
 ];
 
+const pad = (n) => String(n + 1).padStart(2, "0");
+
 export default function About() {
   return (
     <main className={styles.main}>
-      <section className={styles.presentation}>
-        <Image
-          src="/fondAbout (2).png"
-          alt=""
-          aria-hidden="true"
-          fill
-          priority
-          sizes="100vw"
-          className={styles.heroImage}
-        />
-        <div className={styles.heroShade} />
-
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>
-            Apprendre à votre rythme.
-            <br />
-            Créer à votre image.
+      <section className={styles.hero} data-theme="paper" data-shape="0" data-side="1">
+        <div className={styles.heroInner}>
+          <p className="eyebrow">À propos · Maucode</p>
+          <h1 className={`display ${styles.heroTitle}`}>
+            Apprendre à votre rythme. <em>Créer à votre image.</em>
           </h1>
           <p className={styles.heroText}>
-            MauCode forme aux bases d&apos;Office et réalise des sites web, avec
-            une équipe qui reste à votre écoute.
+            MauCode forme aux bases d&apos;Office et réalise des sites web, avec une équipe qui reste à votre écoute.
           </p>
         </div>
       </section>
 
-      <section className={styles.fonctionnement}>
-        <div className={styles.container}>
-          <div className={styles.fonctionnementGrid}>
-            <h2 className={styles.fonctionnementTitle}>
-              Comment ça se passe chez Maucode
-            </h2>
+      <section className={styles.how} data-theme="ink" data-shape="1" data-side="-1" aria-labelledby="how-titre">
+        <div className={styles.howInner}>
+          <p className="eyebrow">01 · Fonctionnement</p>
+          <h2 id="how-titre" className={`display ${styles.h2}`}>
+            Comment ça se passe <em>chez Maucode.</em>
+          </h2>
 
-            <ul className={styles.infoList}>
-              {infos.map((info) => {
-                const Icon = info.icon;
-                return (
-                  <li key={info.title} className={`glass ${styles.infoCard}`}>
-                    <span className={styles.infoIcon} aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <div>
-                      <h3>{info.title}</h3>
-                      <p>{info.text}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <ul className={styles.infos}>
+            {infos.map((info, i) => {
+              const Icon = info.icon;
+              return (
+                <li key={info.title}>
+                  <span className={styles.num}>{pad(i)}</span>
+                  <div>
+                    <h3>
+                      <Icon aria-hidden="true" /> {info.title}
+                    </h3>
+                    <p>{info.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
-      <section className={styles.invitation}>
-        <div className={styles.container}>
-          <div className={styles.inviteBox}>
-            <h2>Parlez-nous de votre besoin</h2>
-            <p>
-              Une formation à organiser ou un site à créer ? Remplissez le petit
-              formulaire : votre demande part sur WhatsApp vers l&apos;équipe
-              Maucode.
-            </p>
-            <div className={styles.inviteActions}>
-              <ContactForm label="Ouvrir le formulaire" variant="primary" />
-              <a
-                href={whatsappLink(WHATSAPP_GENERAL_MESSAGE)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.btnGlass}
-              >
-                Écrire sur WhatsApp
-              </a>
-            </div>
+      <section className={styles.invite} data-theme="paper" data-shape="4" data-side="1" aria-labelledby="invite-titre">
+        <div className={styles.inviteInner}>
+          <p className="eyebrow">02 · Contact</p>
+          <h2 id="invite-titre" className={`display ${styles.mega}`}>
+            Parlez-nous <em>de votre besoin.</em>
+          </h2>
+          <p className={styles.heroText}>
+            Une formation à organiser ou un site à créer ? Remplissez le petit formulaire : votre demande part sur
+            WhatsApp vers l&apos;équipe Maucode.
+          </p>
+          <div className={styles.actions}>
+            <ContactForm label="Ouvrir le formulaire" variant="primary" />
+            <a
+              href={whatsappLink(WHATSAPP_GENERAL_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.btnLine}
+            >
+              Écrire sur WhatsApp
+            </a>
           </div>
         </div>
       </section>

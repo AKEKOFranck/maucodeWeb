@@ -1,0 +1,3 @@
+Copie le contenu de ce dossier a la racine du projet (remplace les fichiers .css existants),
+puis supprime le dossier .next et relance npm run dev.
+Chemins identiques a ceux du projet (app/..., components/...).

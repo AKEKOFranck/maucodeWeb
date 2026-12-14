@@ -30,8 +30,9 @@ export default function ModuleCard({ courseSlug, moduleSlugs, index, module: m }
 
   const content = (
     <>
-      <span className={s.num}>{index + 1}</span>
+      <span className={s.num}>{String(index + 1).padStart(2, "0")}</span>
       <div className={s.body}>
+        <span className={s.lvl}>Niveau {index + 1} · boss à la fin</span>
         <h3 className={s.title}>{m.title}</h3>
         {m.intro && <p className={s.desc}>{m.intro}</p>}
         {lockedByQuiz && <p className={s.lockHint}>Valide le quiz du module précédent pour l&apos;ouvrir.</p>}

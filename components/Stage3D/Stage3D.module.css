@@ -1,0 +1,106 @@
+/* Scène 3D décorative : mêmes couleurs que le design « blanc & tech » */
+.stage {
+  --mx: 0;
+  --my: 0;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my) * -3deg)) rotateY(calc(var(--mx) * 4deg));
+  transition: transform 0.4s var(--ease);
+}
+
+/* Sol quadrillé qui fuit vers l'horizon */
+.floor {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  bottom: -10%;
+  height: 70%;
+  transform: rotateX(68deg) translateZ(-40px);
+  transform-origin: 50% 100%;
+  background-image:
+    linear-gradient(rgba(56, 57, 175, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 57, 175, 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 85%);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 85%);
+}
+
+/* Objets flottants en verre : profondeur différente = parallaxe différente */
+.obj {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.6rem;
+  font-family: var(--font-mono);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 92%, #fff), var(--c));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 24px 50px color-mix(in srgb, var(--c) 35%, transparent);
+  opacity: 0.9;
+  transform: translate3d(calc(var(--mx) * var(--z) * -0.12), calc(var(--my) * var(--z) * -0.1), var(--z))
+    rotateZ(var(--r)) scale(var(--s));
+  animation: bob 7s ease-in-out var(--d) infinite;
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+@media (max-width: 860px) {
+  .obj {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Faisceaux de lumière : donnent de la profondeur sans alourdir */
+.world::before,
+.world::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  width: 22%;
+  height: 90%;
+  background: linear-gradient(180deg, rgba(74, 76, 214, 0.14), transparent 80%);
+  transform: translateZ(-120px) skewX(-14deg);
+  filter: blur(10px);
+}
+
+.world::before {
+  left: 18%;
+}
+
+.world::after {
+  right: 12%;
+  transform: translateZ(-160px) skewX(12deg);
+}

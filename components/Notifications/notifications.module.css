@@ -21,12 +21,10 @@
   gap: 12px;
   padding: 14px 12px 14px 18px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--surface-solid);
   color: var(--text);
   border: 1px solid var(--line);
   border-left: 6px solid var(--accent);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
   box-shadow: var(--shadow-md);
   font-size: 0.95rem;
   line-height: 1.4;
@@ -81,7 +79,7 @@
   margin-bottom: 36px;
   padding: 24px 28px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #ffffff 0%, var(--surface-strong) 100%);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-left: 4px solid var(--accent);
   box-shadow: var(--shadow-sm);
@@ -138,7 +136,7 @@
   border-radius: 999px;
   font-weight: 700;
   font-size: 1rem;
-  background: #fff;
+  background: var(--surface-solid);
   color: var(--text);
   border: 1px solid var(--line);
   transition:
@@ -242,3 +240,4 @@
   .bannerBtn:hover { transform: none; }
   .prompt { animation: none; }
 }
+/* Atelier : coins plus nets sur les boutons */

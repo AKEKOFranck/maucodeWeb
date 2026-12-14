@@ -28,6 +28,23 @@
       ]
     },
     {
+      "id": "word-avance",
+      "slug": "word-avance",
+      "software": "Word avancé",
+      "accentColor": "#1f4fb8",
+      "title": "Word avancé : des documents de pro",
+      "level": "Intermédiaire",
+      "duration": "2 semaines",
+      "format": "Missions illustrées + quiz + exercices corrigés",
+      "pitch": "Styles, sommaire automatique, tableaux, publipostage et relecture : le niveau au-dessus, 100 % gratuit.",
+      "outcomes": [
+        "Structurer un long document avec les styles",
+        "Créer un sommaire et numéroter les pages",
+        "Soigner tableaux, images et légendes",
+        "Faire un publipostage et relire à plusieurs"
+      ]
+    },
+    {
       "id": "excel",
       "slug": "excel",
       "software": "Excel",
@@ -76,6 +93,23 @@
         "Faire des choix et répéter avec les conditions, les boucles et les fonctions",
         "Ranger ses données : tableaux, dictionnaires, piles et files",
         "Connaître les grands classiques : recherche, tri, récursivité, complexité"
+      ]
+    },
+    {
+      "id": "html-css",
+      "slug": "html-css",
+      "software": "HTML et CSS",
+      "accentColor": "#0e9f6e",
+      "title": "HTML et CSS : crée ta première page web",
+      "level": "Débutant",
+      "duration": "3 semaines",
+      "format": "Missions dans une console + aperçu en direct",
+      "pitch": "Écris du code, vois ta page se construire en direct et gagne des points à chaque mission.",
+      "outcomes": [
+        "Comprendre les balises HTML",
+        "Ajouter titres, liens et images",
+        "Colorer et mettre en page avec CSS",
+        "Créer une vraie première page web"
       ]
     }
   ]

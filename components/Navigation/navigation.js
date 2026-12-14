@@ -21,7 +21,15 @@ export default function Navigation() {
     setOpen(false);
   }, [pathname]);
 
-  // Échap ferme le menu mobile
+  // Menu ouvert : on bloque le défilement de la page
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  // Échap ferme le menu
   useEffect(() => {
     if (!open) return;
     const onEscape = (e) => {
@@ -64,7 +72,7 @@ export default function Navigation() {
 
   return (
     <header className={styles.wrapper}>
-      <nav className={styles.nav} aria-label="Navigation principale">
+      <nav className={`${styles.nav} ${open ? styles.navOpen : ""}`} aria-label="Navigation principale">
         <Link href="/" className={styles.brand} aria-label="MauCode, accueil">
           <Image
             src="/icons/mark-128.png"
@@ -84,8 +92,8 @@ export default function Navigation() {
           onKeyDown={onListKeyDown}
           className={`${styles.list} ${open ? styles.listOpen : ""}`}
         >
-          {NAV_LINKS.map(({ href, label }) => (
-            <li key={href}>
+          {NAV_LINKS.map(({ href, label }, i) => (
+            <li key={href} style={{ "--i": i }}>
               <Link
                 href={href}
                 className={`${styles.pill} ${
@@ -93,6 +101,9 @@ export default function Navigation() {
                 }`}
                 aria-current={isActive(href) ? "page" : undefined}
               >
+                <span className={styles.num} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {label}
               </Link>
             </li>
@@ -120,8 +131,11 @@ export default function Navigation() {
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          <span />
-          <span />
+          <em className={styles.burgerLabel}>{open ? "Fermer" : "Menu"}</em>
+          <span className={styles.burgerIcon} aria-hidden="true">
+            <i />
+            <i />
+          </span>
           {showBurgerBadge && (
             <b className={styles.burgerBadge} aria-hidden="true">
               {unread > 9 ? "9+" : unread}

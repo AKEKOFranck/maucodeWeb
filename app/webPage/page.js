@@ -149,26 +149,22 @@ const realisations = [
 ];
 
 /* =====================================================
-   SECTIONS
+   SECTIONS : chaque <section data-shape> donne sa forme à la sculpture 3D
+   0 sphère · 1 nœud · 2 cube · 3 hélice · 4 anneau
 ===================================================== */
+
+const pad = (n) => String(n + 1).padStart(2, "0");
 
 function HeroSection() {
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} data-theme="paper" data-shape="2" data-side="1">
       <div className={styles.heroInner}>
-        <h1 className={styles.heroTitle} style={{ "--i": 0 }}>
-          {hero.title}
-        </h1>
-        <p className={styles.heroText} style={{ "--i": 1 }}>
-          {hero.description}
-        </p>
-        <div className={styles.heroActions} style={{ "--i": 2 }}>
-          <ContactForm
-            label="Demander mon site"
-            variant="primary"
-            defaultBesoin={BESOIN_SITE}
-          />
-          <a href="#realisations" className={styles.btnGlass}>
+        <p className="eyebrow">Studio web · Abidjan</p>
+        <h1 className={`display ${styles.heroTitle}`}>{hero.title}</h1>
+        <p className={styles.heroText}>{hero.description}</p>
+        <div className={styles.heroActions}>
+          <ContactForm label="Demander mon site" variant="primary" defaultBesoin={BESOIN_SITE} />
+          <a href="#realisations" className={styles.btnLine}>
             Voir les réalisations
           </a>
         </div>
@@ -179,61 +175,58 @@ function HeroSection() {
 
 function OffersSection() {
   return (
-    <section className={styles.offers}>
-      <div className={styles.container}>
-        <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Nos formules</h2>
-          <p className={styles.sectionText}>
-            Deux formats simples, adaptés à ce dont votre activité a vraiment
-            besoin aujourd&apos;hui.
-          </p>
-        </div>
+    <section className={styles.offers} data-theme="ink" data-shape="1" data-side="-1" aria-labelledby="offres-titre">
+      <div className={styles.offersInner}>
+        <p className="eyebrow">01 · Formules</p>
+        <h2 id="offres-titre" className={`display ${styles.h2}`}>
+          Deux formules. <em>Rien de superflu.</em>
+        </h2>
+        <p className={styles.lead}>
+          Deux formats simples, adaptés à ce dont votre activité a vraiment besoin aujourd&apos;hui.
+        </p>
 
-        <div className={styles.offersGrid}>
-          {offers.map((offer) => {
-            const Icon = offer.icon;
-            return (
-              <article
-                key={offer.id}
-                className={styles.offerCard}
-                style={{ "--tint": offer.tint }}
-              >
-                <div className={styles.offerIcon} aria-hidden="true">
-                  <Icon />
+        {offers.map((offer, i) => {
+          const Icon = offer.icon;
+          return (
+            <article key={offer.id} className={styles.offer}>
+              <header className={styles.offerHead}>
+                <span className={styles.num}>{pad(i)}</span>
+                <h3 className={`display ${styles.offerTitle}`}>{offer.title}</h3>
+                <Icon className={styles.offerIcon} aria-hidden="true" />
+              </header>
+              <p className={styles.offerSub}>{offer.subtitle}</p>
+              <p className={styles.offerText}>{offer.description}</p>
+              <p className={styles.offerText}>
+                <strong>Comment ça se passe :</strong> {offer.reservation}
+              </p>
+
+              <div className={styles.lists}>
+                <div>
+                  <h4 className={styles.listLabel}>Inclus</h4>
+                  <ul className={styles.list}>
+                    {offer.included.map((item) => (
+                      <li key={item}>
+                        <FiCheck className={styles.iconYes} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <h3 className={styles.offerTitle}>{offer.title}</h3>
-                <p className={styles.offerSubtitle}>{offer.subtitle}</p>
-                <p className={styles.offerDescription}>{offer.description}</p>
-
-                <div className={styles.reservationBox}>
-                  <h4>Comment ça se passe</h4>
-                  <p>{offer.reservation}</p>
+                <div>
+                  <h4 className={styles.listLabel}>Non inclus</h4>
+                  <ul className={`${styles.list} ${styles.listMuted}`}>
+                    {offer.notIncluded.map((item) => (
+                      <li key={item}>
+                        <FiX className={styles.iconNo} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <h4 className={styles.listLabel}>Ce qui est inclus</h4>
-                <ul className={styles.list}>
-                  {offer.included.map((item) => (
-                    <li key={item}>
-                      <FiCheck className={styles.iconYes} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <h4 className={styles.listLabel}>Ce qui n&apos;est pas inclus</h4>
-                <ul className={`${styles.list} ${styles.listMuted}`}>
-                  {offer.notIncluded.map((item) => (
-                    <li key={item}>
-                      <FiX className={styles.iconNo} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
@@ -241,33 +234,30 @@ function OffersSection() {
 
 function ProcessSection() {
   return (
-    <section className={styles.process}>
-      <div className={styles.container}>
-        <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Comment se déroule un projet</h2>
-          <p className={styles.sectionText}>
-            Un déroulé simple, avec un cadre clair dès le départ pour vous
-            comme pour nous.
-          </p>
-        </div>
+    <section className={styles.process} data-theme="paper" data-shape="3" data-side="1" aria-labelledby="process-titre">
+      <div className={styles.processInner}>
+        <p className="eyebrow">02 · Déroulé</p>
+        <h2 id="process-titre" className={`display ${styles.h2}`}>
+          Un projet, <em>quatre étapes.</em>
+        </h2>
+        <p className={styles.lead}>Un cadre clair dès le départ, pour vous comme pour nous.</p>
 
         {/* Liste numérotée : ici l'ordre compte vraiment (entretien, contrat, acompte, conception) */}
-        <ol className={styles.stepsGrid}>
+        <ol className={styles.steps}>
           {steps.map((step, i) => {
             const Icon = step.icon;
             return (
-              <li key={step.title} className={styles.stepCard}>
-                <div className={styles.stepTop}>
-                  <span className={styles.stepIcon} aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <span className={styles.stepNum}>
-                    <span className="sr-only">Étape </span>
-                    {i + 1}
-                  </span>
+              <li key={step.title}>
+                <span className={styles.stepNum}>
+                  <span className="sr-only">Étape </span>
+                  {pad(i)}
+                </span>
+                <div>
+                  <h3>
+                    <Icon aria-hidden="true" /> {step.title}
+                  </h3>
+                  <p>{step.description}</p>
                 </div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
               </li>
             );
           })}
@@ -279,15 +269,12 @@ function ProcessSection() {
 
 function RealisationsSection() {
   return (
-    <section id="realisations" className={styles.realisations}>
-      <div className={styles.container}>
-        <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Nos réalisations</h2>
-          <p className={styles.sectionText}>
-            Quelques sites livrés récemment, à visiter directement.
-          </p>
-        </div>
-
+    <section id="realisations" className={styles.work} data-theme="ink" data-shape="0" data-side="1" aria-labelledby="real-titre">
+      <div className={styles.workInner}>
+        <p className="eyebrow">03 · Réalisations</p>
+        <h2 id="real-titre" className={`display ${styles.h2}`}>
+          Des sites livrés, <em>à visiter.</em>
+        </h2>
         <RealisationsRail items={realisations} />
       </div>
     </section>
@@ -296,22 +283,18 @@ function RealisationsSection() {
 
 function ContactCta() {
   return (
-    <section className={styles.cta}>
-      <div className={styles.container}>
-        <div className={styles.ctaBox}>
-          <h2>Discutons de votre projet</h2>
-          <p>
-            Un premier échange suffit pour cerner votre besoin. Remplissez le
-            petit formulaire : votre demande part sur WhatsApp vers l&apos;équipe
-            Maucode.
-          </p>
-          <div className={styles.ctaActions}>
-            <ContactForm
-              label="Écrire à Maucode"
-              variant="primary"
-              defaultBesoin={BESOIN_SITE}
-            />
-          </div>
+    <section className={styles.cta} data-theme="paper" data-shape="4" data-side="1" aria-labelledby="cta-titre">
+      <div className={styles.ctaInner}>
+        <p className="eyebrow">04 · Votre projet</p>
+        <h2 id="cta-titre" className={`display ${styles.mega}`}>
+          Discutons de <em>votre site.</em>
+        </h2>
+        <p className={styles.lead}>
+          Un premier échange suffit pour cerner votre besoin. Remplissez le petit formulaire : votre demande part sur
+          WhatsApp vers l&apos;équipe Maucode.
+        </p>
+        <div className={styles.heroActions}>
+          <ContactForm label="Écrire à Maucode" variant="primary" defaultBesoin={BESOIN_SITE} />
         </div>
       </div>
     </section>

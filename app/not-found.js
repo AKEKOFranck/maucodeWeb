@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { FiAlertTriangle } from "react-icons/fi";
 import styles from "./not-found.module.css";
 
 export const metadata = {
@@ -8,32 +7,26 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main className={styles.main}>
-      <div className={styles.ambient} aria-hidden="true" />
+    <main className={styles.main} data-theme="ink">
+      <section className={styles.hero} data-shape="1" data-side="1" aria-labelledby="nf-title">
+        <div className={styles.inner}>
+          <p className="eyebrow">Erreur 404 · Page introuvable</p>
+          <h1 id="nf-title" className={`display ${styles.title}`}>
+            Game <em>over.</em>
+          </h1>
+          <p className={styles.text}>
+            Cette page a quitté la partie. Retourne à l&apos;accueil pour reprendre là où tu t&apos;es arrêté.
+          </p>
 
-      <section className={`glass ${styles.panel}`} aria-labelledby="nf-title">
-        <span className={styles.icon} aria-hidden="true">
-          <FiAlertTriangle />
-        </span>
-
-        <h1 id="nf-title" className={styles.title}>
-          Game over
-        </h1>
-        <p className={styles.text}>
-          Cette page a quitté la partie. Retourne au Hub pour reprendre là où tu
-          t&apos;es arrêté.
-        </p>
-
-        <div className={styles.actions}>
-          <Link href="/" className={styles.btnPrimary}>
-            Retour au Hub
-          </Link>
-          <Link href="/works" className={styles.btnGlass}>
-            Voir les formations
-          </Link>
+          <div className={styles.actions}>
+            <Link href="/" className={styles.btnPrimary}>
+              Retour à l&apos;accueil <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/works" className={styles.btnGlass}>
+              Voir les formations
+            </Link>
+          </div>
         </div>
-
-        <p className={styles.code}>Erreur 404 : page introuvable</p>
       </section>
     </main>
   );

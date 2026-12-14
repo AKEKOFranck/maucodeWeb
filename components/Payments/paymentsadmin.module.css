@@ -1,6 +1,6 @@
 /* Panneau « Paiements à valider » (blanc & tech, comme le reste de l'admin) */
 .box {
-  background: #fff;
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
@@ -106,7 +106,7 @@
 
 .no,
 .ghost {
-  background: #fff;
+  background: var(--surface-solid);
   color: var(--text);
   border: 1px solid var(--line);
 }
@@ -121,3 +121,4 @@
   opacity: 0.5;
   cursor: default;
 }
+/* Atelier : coins plus nets sur les boutons */

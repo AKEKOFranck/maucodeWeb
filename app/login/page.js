@@ -94,67 +94,82 @@ export default function LoginPage() {
   };
 
   return (
-    <main className={s.page}>
-      <div className={`glass ${s.card}`}>
-        <Image src="/LogoMC.png" alt="MauCode" width={64} height={64} className={s.logo} />
+    <main className={s.page} data-theme="ink">
+      <section className={s.wrap} data-shape="0" data-side="1">
+        <div className={s.inner}>
+          <Image src="/LogoMC.png" alt="MauCode" width={56} height={56} className={s.logo} />
 
-        {loading || user ? (
-          <p className={s.lead} role="status">
-            {user ? "Redirection…" : "Chargement…"}
-          </p>
-        ) : (
-          <>
-            <h1 className={s.title}>Crée ton compte ou connecte-toi</h1>
-            <p className={s.lead}>
-              Ton compte garde ta progression et tes scores : tu les retrouves sur ton téléphone
-              comme sur ton ordinateur.
+          {loading || user ? (
+            <p className={s.lead} role="status">
+              {user ? "Redirection…" : "Chargement…"}
             </p>
-
-            <div className={s.tiles} role="group" aria-label="Choisir un profil" onKeyDown={onKeyDown}>
-              <button
-                type="button"
-                ref={(el) => {
-                  tileRefs.current[0] = el;
-                }}
-                onClick={loginGoogle}
-                disabled={busy}
-                aria-busy={busy}
-                className={`console-card ${s.tile} ${s.tilePrimary}`}
-              >
-                <span className={`${s.tileIcon} ${s.tileIconWhite}`} aria-hidden="true">
-                  <GoogleIcon />
-                </span>
-                <span className={s.tileName}>{busy ? "Connexion…" : "Continuer avec Google"}</span>
-                <span className={s.tileMeta}>Compte gratuit</span>
-              </button>
-
-              <Link
-                ref={(el) => {
-                  tileRefs.current[1] = el;
-                }}
-                href="/works"
-                className={`console-card ${s.tile} ${s.tileAlt}`}
-              >
-                <span className={s.tileIcon} aria-hidden="true">
-                  <FiUser />
-                </span>
-                <span className={s.tileName}>Invité</span>
-                <span className={s.tileMeta}>1er module gratuit</span>
-              </Link>
-            </div>
-
-            <p className={s.alt}>
-              Nous gardons ton adresse e-mail Google pour gérer ton compte, et ta progression pour
-              l&apos;afficher. Rien n&apos;est partagé avec d&apos;autres.
-            </p>
-            {error && (
-              <p className={s.error} role="alert">
-                {error}
+          ) : (
+            <>
+              <p className="eyebrow">Connexion</p>
+              <h1 className={`display ${s.title}`}>
+                Crée ton compte <em>ou connecte-toi.</em>
+              </h1>
+              <p className={s.lead}>
+                Ton compte garde ta progression et tes scores : tu les retrouves sur ton téléphone comme sur ton
+                ordinateur.
               </p>
-            )}
-          </>
-        )}
-      </div>
+
+              <div className={s.options} role="group" aria-label="Choisir un profil" onKeyDown={onKeyDown}>
+                <button
+                  type="button"
+                  ref={(el) => {
+                    tileRefs.current[0] = el;
+                  }}
+                  onClick={loginGoogle}
+                  disabled={busy}
+                  aria-busy={busy}
+                  className={`${s.opt} ${s.optPrimary}`}
+                >
+                  <span className={s.optIcon} aria-hidden="true">
+                    <GoogleIcon />
+                  </span>
+                  <span className={s.optText}>
+                    <span className={`display ${s.optName}`}>{busy ? "Connexion…" : "Continuer avec Google"}</span>
+                    <span className={s.optMeta}>Compte gratuit</span>
+                  </span>
+                  <span className={s.optArrow} aria-hidden="true">
+                    →
+                  </span>
+                </button>
+
+                <Link
+                  ref={(el) => {
+                    tileRefs.current[1] = el;
+                  }}
+                  href="/works"
+                  className={s.opt}
+                >
+                  <span className={s.optIcon} aria-hidden="true">
+                    <FiUser />
+                  </span>
+                  <span className={s.optText}>
+                    <span className={`display ${s.optName}`}>Invité</span>
+                    <span className={s.optMeta}>1er module gratuit</span>
+                  </span>
+                  <span className={s.optArrow} aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </div>
+
+              <p className={s.alt}>
+                Nous gardons ton adresse e-mail Google pour gérer ton compte, et ta progression pour l&apos;afficher.
+                Rien n&apos;est partagé avec d&apos;autres.
+              </p>
+              {error && (
+                <p className={s.error} role="alert">
+                  {error}
+                </p>
+              )}
+            </>
+          )}
+        </div>
+      </section>
     </main>
   );
 }

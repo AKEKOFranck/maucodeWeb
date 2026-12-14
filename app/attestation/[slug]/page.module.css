@@ -79,7 +79,7 @@
   padding: 14px 18px;
   border: 1.5px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface-solid);
   color: var(--text);
   font-size: 1rem;
   transition:
@@ -174,7 +174,7 @@
 }
 
 .btnGhost {
-  background: #fff;
+  background: var(--surface-solid);
   color: var(--text);
   border: 1px solid var(--line);
 }
@@ -213,3 +213,4 @@
     background: none;
   }
 }
+/* Atelier : coins plus nets sur les boutons */

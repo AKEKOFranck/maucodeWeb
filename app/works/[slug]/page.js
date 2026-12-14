@@ -31,34 +31,37 @@ export default async function CoursePage({ params }) {
   const moduleSlugs = course.modules.map((m) => m.slug);
 
   return (
-    <main className={styles.page} style={{ "--course": course.accent }}>
-      <section className={styles.hero}>
-        <div className={styles.container}>
+    <main className={styles.page} data-theme="ink" style={{ "--course": course.accent }}>
+      <section className={styles.hero} data-shape="0" data-side="1">
+        <div className={styles.heroInner}>
           <Link href="/works" className={styles.back}>
             ← Toutes les formations
           </Link>
-          <div>
-            <span className={styles.badge}>
-              <Icon name={course.icon} /> {course.software}
-            </span>
-          </div>
-          <h1 className={styles.heroTitle}>{course.title}</h1>
+          <p className="eyebrow">
+            <Icon name={course.icon} /> {course.software}
+          </p>
+          <h1 className={`display ${styles.heroTitle}`}>{course.title}</h1>
           <p className={styles.heroLead}>{course.intro}</p>
           <CourseProgress courseSlug={slug} moduleSlugs={moduleSlugs} />
         </div>
       </section>
 
-      <section className={styles.container}>
-        <h2 className={styles.levelsTitle}>Les modules du cours</h2>
-        <ol className={styles.levels}>
-          {course.modules.map((m, i) => (
-            <li key={m.slug}>
-              <ModuleCard courseSlug={slug} moduleSlugs={moduleSlugs} index={i} module={m} />
-            </li>
-          ))}
-        </ol>
+      <section className={styles.map} data-shape="3" data-side="1" aria-labelledby="carte-titre">
+        <div className={styles.mapInner}>
+          <p className="eyebrow">La carte</p>
+          <h2 id="carte-titre" className={`display ${styles.levelsTitle}`}>
+            {course.modules.length} niveaux, {course.modules.length} boss.
+          </h2>
+          <ol className={styles.levels}>
+            {course.modules.map((m, i) => (
+              <li key={m.slug}>
+                <ModuleCard courseSlug={slug} moduleSlugs={moduleSlugs} index={i} module={m} />
+              </li>
+            ))}
+          </ol>
 
-        <CourseEnd course={slug} courseTitle={course.software} moduleSlugs={moduleSlugs} spaced />
+          <CourseEnd course={slug} courseTitle={course.software} moduleSlugs={moduleSlugs} spaced />
+        </div>
       </section>
     </main>
   );

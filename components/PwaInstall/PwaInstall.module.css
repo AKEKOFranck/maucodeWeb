@@ -12,7 +12,7 @@
   background: var(--surface-solid);
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-md);
   animation: cardIn 0.35s var(--ease);
 }
 
@@ -107,3 +107,4 @@
     padding: 0 14px;
   }
 }
+/* Atelier : coins plus nets sur les boutons */

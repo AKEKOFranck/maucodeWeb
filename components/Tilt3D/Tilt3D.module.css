@@ -1,0 +1,48 @@
+/* Carte qui s'incline en 3D vers le pointeur, avec un reflet lumineux */
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s var(--ease, ease-out);
+  will-change: transform;
+}
+
+.tilt.live {
+  transition: transform 0.06s linear;
+}
+
+/* Reflet qui suit le pointeur */
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.55), transparent 60%);
+  transition: opacity 0.25s;
+}
+
+.tilt.live::after {
+  opacity: 1;
+}
+
+/* Les enfants marqués data-depth flottent au-dessus de la carte */
+.tilt > [data-depth] {
+  transform: translateZ(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .tilt.live {
+    transform: none;
+    transition: none;
+  }
+  .tilt::after {
+    display: none;
+  }
+}
